@@ -1,0 +1,76 @@
+﻿[mdvr_en] selected norm=sil_center {'hc_z': 0.2925595238095238, 'hc_center': 0.2586805555555555, 'sil_z': 0.6214781746031746, 'sil_center': 0.6854414682539682} | DANN lambda=0.3 {0.01: 0.860144485144485, 0.1: 0.8651811151811151, 0.3: 0.8715913715913715, 1.0: 0.870929995929996} (85s)
+[mdvr_en] fedavg               AUC 0.759 [0.559,0.921] F1 0.743 BAcc 0.746
+[mdvr_en] fedprox              AUC 0.765 [0.570,0.924] F1 0.738 BAcc 0.729
+[mdvr_en] fedavg_hc_z          AUC 0.439 [0.229,0.657] F1 0.000 BAcc 0.500
+[mdvr_en] fedprox_hc_z         AUC 0.459 [0.261,0.675] F1 0.000 BAcc 0.500
+[mdvr_en] fedavg_hc_center     AUC 0.475 [0.280,0.687] F1 0.000 BAcc 0.500
+[mdvr_en] fedprox_hc_center    AUC 0.465 [0.267,0.688] F1 0.000 BAcc 0.500
+[mdvr_en] fedavg_sil_z         AUC 0.705 [0.611,0.773] F1 0.656 BAcc 0.506
+[mdvr_en] fedprox_sil_z        AUC 0.678 [0.624,0.715] F1 0.653 BAcc 0.500
+[mdvr_en] fedavg_sil_center    AUC 0.840 [0.682,0.960] F1 0.653 BAcc 0.500 (selected)
+[mdvr_en] fedprox_sil_center   AUC 0.830 [0.668,0.952] F1 0.653 BAcc 0.500 (selected)
+[mdvr_en] fedavg_dann          AUC 0.771 [0.588,0.927] F1 0.665 BAcc 0.584
+[mdvr_en] fedprox_dann         AUC 0.768 [0.589,0.918] F1 0.679 BAcc 0.602
+[mdvr_en] probe fedavg               site AUC 0.996 silence AUC 0.641
+[mdvr_en] probe fedprox              site AUC 0.993 silence AUC 0.655
+[mdvr_en] probe fedavg_hc_z          site AUC 0.859 silence AUC 0.620
+[mdvr_en] probe fedprox_hc_z         site AUC 0.800 silence AUC 0.607
+[mdvr_en] probe fedavg_hc_center     site AUC 0.938 silence AUC 0.661
+[mdvr_en] probe fedprox_hc_center    site AUC 0.938 silence AUC 0.703
+[mdvr_en] probe fedavg_sil_z         site AUC 1.000 silence AUC 0.606
+[mdvr_en] probe fedprox_sil_z        site AUC 0.989 silence AUC 0.604
+[mdvr_en] probe fedavg_sil_center    site AUC 1.000 silence AUC 0.688
+[mdvr_en] probe fedprox_sil_center   site AUC 1.000 silence AUC 0.634
+[mdvr_en] probe fedavg_dann          site AUC 0.986 silence AUC 0.735
+[mdvr_en] probe fedprox_dann         site AUC 0.993 silence AUC 0.715
+[pvs_it] selected norm=sil_center {'hc_z': 0.5116421568627452, 'hc_center': 0.6046262254901961, 'sil_z': 0.6061683006535947, 'sil_center': 0.67234477124183} | DANN lambda=1.0 {0.01: 0.8288232600732602, 0.1: 0.8363018925518927, 0.3: 0.8457188644688646, 1.0: 0.8573946886446886} (79s)
+[pvs_it] fedavg               AUC 0.864 [0.744,0.959] F1 0.797 BAcc 0.661
+[pvs_it] fedprox              AUC 0.860 [0.734,0.959] F1 0.791 BAcc 0.651
+[pvs_it] fedavg_hc_z          AUC 0.564 [0.404,0.714] F1 0.555 BAcc 0.629
+[pvs_it] fedprox_hc_z         AUC 0.561 [0.404,0.721] F1 0.565 BAcc 0.630
+[pvs_it] fedavg_hc_center     AUC 0.641 [0.469,0.798] F1 0.690 BAcc 0.711
+[pvs_it] fedprox_hc_center    AUC 0.654 [0.487,0.811] F1 0.684 BAcc 0.698
+[pvs_it] fedavg_sil_z         AUC 0.632 [0.563,0.691] F1 0.500 BAcc 0.581
+[pvs_it] fedprox_sil_z        AUC 0.654 [0.573,0.731] F1 0.483 BAcc 0.597
+[pvs_it] fedavg_sil_center    AUC 0.847 [0.723,0.945] F1 0.774 BAcc 0.796 (selected)
+[pvs_it] fedprox_sil_center   AUC 0.852 [0.727,0.951] F1 0.781 BAcc 0.779 (selected)
+[pvs_it] fedavg_dann          AUC 0.890 [0.775,0.972] F1 0.857 BAcc 0.806
+[pvs_it] fedprox_dann         AUC 0.879 [0.756,0.967] F1 0.852 BAcc 0.803
+[pvs_it] probe fedavg               site AUC 0.998 silence AUC 0.928
+[pvs_it] probe fedprox              site AUC 0.999 silence AUC 0.958
+[pvs_it] probe fedavg_hc_z          site AUC 0.871 silence AUC 0.909
+[pvs_it] probe fedprox_hc_z         site AUC 0.831 silence AUC 0.904
+[pvs_it] probe fedavg_hc_center     site AUC 0.959 silence AUC 0.960
+[pvs_it] probe fedprox_hc_center    site AUC 0.942 silence AUC 0.976
+[pvs_it] probe fedavg_sil_z         site AUC 0.994 silence AUC 0.949
+[pvs_it] probe fedprox_sil_z        site AUC 0.995 silence AUC 0.932
+[pvs_it] probe fedavg_sil_center    site AUC 1.000 silence AUC 0.980
+[pvs_it] probe fedprox_sil_center   site AUC 1.000 silence AUC 0.937
+[pvs_it] probe fedavg_dann          site AUC 0.993 silence AUC 0.922
+[pvs_it] probe fedprox_dann         site AUC 0.998 silence AUC 0.951
+[iyer_en] selected norm=sil_center {'hc_z': 0.495108981092437, 'hc_center': 0.5836397058823529, 'sil_z': 0.6068638392857143, 'sil_center': 0.8130908613445378} | DANN lambda=0.3 {0.01: 0.9291997354497354, 0.1: 0.9305555555555557, 0.3: 0.9383928571428571, 1.0: 0.9254298941798943} (80s)
+[iyer_en] fedavg               AUC 0.474 [0.360,0.589] F1 0.689 BAcc 0.503
+[iyer_en] fedprox              AUC 0.587 [0.477,0.693] F1 0.686 BAcc 0.516
+[iyer_en] fedavg_hc_z          AUC 0.453 [0.316,0.577] F1 0.125 BAcc 0.510
+[iyer_en] fedprox_hc_z         AUC 0.472 [0.340,0.597] F1 0.154 BAcc 0.506
+[iyer_en] fedavg_hc_center     AUC 0.395 [0.275,0.519] F1 0.000 BAcc 0.494
+[iyer_en] fedprox_hc_center    AUC 0.422 [0.300,0.544] F1 0.019 BAcc 0.491
+[iyer_en] fedavg_sil_z         AUC 0.505 [0.386,0.631] F1 0.683 BAcc 0.508
+[iyer_en] fedprox_sil_z        AUC 0.540 [0.425,0.650] F1 0.705 BAcc 0.539
+[iyer_en] fedavg_sil_center    AUC 0.543 [0.427,0.654] F1 0.680 BAcc 0.530 (selected)
+[iyer_en] fedprox_sil_center   AUC 0.551 [0.436,0.668] F1 0.681 BAcc 0.527 (selected)
+[iyer_en] fedavg_dann          AUC 0.476 [0.384,0.563] F1 0.582 BAcc 0.486
+[iyer_en] fedprox_dann         AUC 0.511 [0.414,0.604] F1 0.305 BAcc 0.504
+[iyer_en] probe fedavg               site AUC 0.996 silence AUC nan
+[iyer_en] probe fedprox              site AUC 0.993 silence AUC nan
+[iyer_en] probe fedavg_hc_z          site AUC 0.903 silence AUC nan
+[iyer_en] probe fedprox_hc_z         site AUC 0.880 silence AUC nan
+[iyer_en] probe fedavg_hc_center     site AUC 0.973 silence AUC nan
+[iyer_en] probe fedprox_hc_center    site AUC 0.939 silence AUC nan
+[iyer_en] probe fedavg_sil_z         site AUC 1.000 silence AUC nan
+[iyer_en] probe fedprox_sil_z        site AUC 0.972 silence AUC nan
+[iyer_en] probe fedavg_sil_center    site AUC 0.987 silence AUC nan
+[iyer_en] probe fedprox_sil_center   site AUC 0.994 silence AUC nan
+[iyer_en] probe fedavg_dann          site AUC 0.991 silence AUC nan
+[iyer_en] probe fedprox_dann         site AUC 0.996 silence AUC nan
+total 1384s

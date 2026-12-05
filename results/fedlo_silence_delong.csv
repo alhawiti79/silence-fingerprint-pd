@@ -1,0 +1,10 @@
+held_out,method_a,method_b,auc_a,auc_b,z,p
+mdvr_en,fedavg_flos,fedavg,0.6165,0.7188,-2.4381,0.0148
+mdvr_en,fedavg_flos,fedprox,0.6165,0.7273,-2.8161,0.0049
+mdvr_en,fedprox_flos,fedprox,0.6335,0.7273,-2.4319,0.0150
+pvs_it,fedavg_flos,fedavg,0.8435,0.8435,0.0000,1.0000
+pvs_it,fedavg_flos,fedprox,0.8435,0.8350,1.5535,0.1203
+pvs_it,fedprox_flos,fedprox,0.8367,0.8350,0.7071,0.4795
+iyer_en,fedavg_flos,fedavg,0.4674,0.4707,-0.0697,0.9444
+iyer_en,fedavg_flos,fedprox,0.4674,0.6140,-2.2206,0.0264
+iyer_en,fedprox_flos,fedprox,0.5485,0.6140,-1.4850,0.1376

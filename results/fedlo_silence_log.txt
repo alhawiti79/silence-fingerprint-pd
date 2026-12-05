@@ -1,0 +1,34 @@
+﻿[mdvr_en] selected ('all', 32, 10.0) (inner AUC 0.667) in 196s
+[mdvr_en] fedavg        AUC 0.721 [0.541,0.878] F1 0.686 BAcc 0.710
+[mdvr_en] fedprox       AUC 0.732 [0.554,0.884] F1 0.666 BAcc 0.674
+[mdvr_en] fedavg_flos   AUC 0.611 [0.427,0.788] F1 0.578 BAcc 0.548
+[mdvr_en] fedprox_flos  AUC 0.636 [0.449,0.804] F1 0.600 BAcc 0.605
+[mdvr_en] shortcut probe silence_unprojected                        AUC 0.729 [0.576,0.865]
+[mdvr_en] shortcut probe silence_minus_P_out_of_client              AUC 0.747 [0.593,0.877]
+[mdvr_en] shortcut probe silence_minus_P_in_client                  AUC 0.518 [0.373,0.667]
+[mdvr_en] shortcut probe speech_removed_component_x_minus_xtilde    AUC 0.643 [0.493,0.784]
+[pvs_it] selected ('hc', 8, 10.0) (inner AUC 0.680) in 199s
+[pvs_it] fedavg        AUC 0.847 [0.722,0.948] F1 0.754 BAcc 0.646
+[pvs_it] fedprox       AUC 0.840 [0.713,0.943] F1 0.740 BAcc 0.618
+[pvs_it] fedavg_flos   AUC 0.849 [0.723,0.949] F1 0.753 BAcc 0.640
+[pvs_it] fedprox_flos  AUC 0.840 [0.708,0.945] F1 0.759 BAcc 0.656
+[pvs_it] shortcut probe silence_unprojected                        AUC 0.941 [0.867,0.998]
+[pvs_it] shortcut probe silence_minus_P_out_of_client              AUC 0.953 [0.888,1.000]
+[pvs_it] shortcut probe silence_minus_P_in_client                  AUC 0.980 [0.933,1.000]
+[pvs_it] shortcut probe speech_removed_component_x_minus_xtilde    AUC 0.904 [0.811,0.973]
+[iyer_en] selected ('hc', 32, 0.1) (inner AUC 0.804) in 172s
+[iyer_en] fedavg        AUC 0.484 [0.379,0.604] F1 0.654 BAcc 0.495
+[iyer_en] fedprox       AUC 0.596 [0.488,0.698] F1 0.657 BAcc 0.514
+[iyer_en] fedavg_flos   AUC 0.467 [0.353,0.591] F1 0.657 BAcc 0.495
+[iyer_en] fedprox_flos  AUC 0.536 [0.434,0.642] F1 0.644 BAcc 0.487
+  held_out      method_a method_b   auc_a   auc_b       z       p
+0  mdvr_en   fedavg_flos   fedavg  0.6165  0.7188 -2.4381  0.0148
+1  mdvr_en   fedavg_flos  fedprox  0.6165  0.7273 -2.8161  0.0049
+2  mdvr_en  fedprox_flos  fedprox  0.6335  0.7273 -2.4319  0.0150
+3   pvs_it   fedavg_flos   fedavg  0.8435  0.8435  0.0000  1.0000
+4   pvs_it   fedavg_flos  fedprox  0.8435  0.8350  1.5535  0.1203
+5   pvs_it  fedprox_flos  fedprox  0.8367  0.8350  0.7071  0.4795
+6  iyer_en   fedavg_flos   fedavg  0.4674  0.4707 -0.0697  0.9444
+7  iyer_en   fedavg_flos  fedprox  0.4674  0.6140 -2.2206  0.0264
+8  iyer_en  fedprox_flos  fedprox  0.5485  0.6140 -1.4850  0.1376
+total 1016s

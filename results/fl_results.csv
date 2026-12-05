@@ -1,0 +1,4 @@
+regime,method,client,n_speakers,n_pd,n_hc,auc,auc_seed_sd,auc_ci_lo,auc_ci_hi,f1,f1_seed_sd,f1_ci_lo,f1_ci_hi,bacc,bacc_seed_sd,bacc_ci_lo,bacc_ci_hi
+loco,hybrid_central,mdvr_en,38,16,22,0.7812,0.0000,0.5959,0.9384,0.6087,0.0000,0.4284,0.7547,0.5739,0.0000,0.4574,0.7000
+loco,hybrid_central,pvs_it,49,28,21,0.7934,0.0000,0.6534,0.9156,0.7273,0.0000,0.5999,0.8379,0.5952,0.0000,0.4725,0.7202
+loco,hybrid_central,iyer_en,81,40,41,0.5701,0.0000,0.4554,0.6873,0.7027,0.0000,0.6061,0.7966,0.5973,0.0000,0.5334,0.6744

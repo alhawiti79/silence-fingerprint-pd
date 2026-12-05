@@ -1,0 +1,7 @@
+dataset,input,features,n_recordings,n_recordings_dropped,mean_silence_s_hc,mean_silence_s_pd,n_speakers,n_pd,n_hc,auc,auc_seed_sd,auc_ci_lo,auc_ci_hi,f1,f1_seed_sd,f1_ci_lo,f1_ci_hi,bacc,bacc_seed_sd,bacc_ci_lo,bacc_ci_hi
+mdvr_kcl,edge_silence_only,wavlm_layermean,68,5,3.8291,4.9788,38,16,22,0.7176,0.0571,0.5653,0.8527,0.6417,0.0497,0.4659,0.7840,0.6830,0.0393,0.5589,0.7989
+mdvr_kcl,edge_silence_only,egemaps,68,5,3.8291,4.9788,38,16,22,0.6324,0.0517,0.4633,0.7902,0.5669,0.0422,0.3636,0.7168,0.6062,0.0556,0.4654,0.7342
+mdvr_kcl,edge_silence_only,concat,68,5,3.8291,4.9788,38,16,22,0.7324,0.0482,0.5778,0.8696,0.6630,0.0642,0.4956,0.8096,0.6943,0.0608,0.5677,0.8205
+italian_pvs_read,edge_silence_only,wavlm_layermean,88,36,1.0730,1.6744,49,28,21,0.9279,0.0423,0.8431,0.9980,0.9200,0.0220,0.8386,0.9751,0.9107,0.0210,0.8293,0.9741
+italian_pvs_read,edge_silence_only,egemaps,88,36,1.0730,1.6744,49,28,21,0.9480,0.0180,0.8649,0.9946,0.9287,0.0364,0.8547,0.9781,0.9286,0.0395,0.8670,0.9761
+italian_pvs_read,edge_silence_only,concat,88,36,1.0730,1.6744,49,28,21,0.9439,0.0433,0.8713,1.0000,0.9458,0.0223,0.8861,0.9863,0.9393,0.0257,0.8809,0.9844

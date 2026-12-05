@@ -1,0 +1,30 @@
+﻿.\.venv\Scripts\python.exe : Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to 
+enable higher rate limits and faster downloads.
+At line:1 char:401
++ ... ARNING="1"; .\.venv\Scripts\python.exe src\confound_silence.py *> res ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: You ar...ster downloads.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Loading weights:   0%|          | 0/248 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 248/248 [00:00<00:00, 7942.18it/s]
+[mdvr_kcl] silence extraction 138s
+       count      mean       50%
+label                           
+0       41.0  3.829070  1.789187
+1       27.0  4.978792  3.385562
+mdvr_kcl           wavlm_layermean  AUC 0.718 [0.565,0.853]
+mdvr_kcl           egemaps          AUC 0.632 [0.463,0.790]
+mdvr_kcl           concat           AUC 0.732 [0.578,0.870]
+
+Loading weights:   0%|          | 0/248 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 248/248 [00:00<00:00, 7934.31it/s]
+[italian_pvs_read] silence extraction 98s
+       count      mean       50%
+label                           
+0       39.0  1.072968  1.033375
+1       49.0  1.674380  1.691250
+italian_pvs_read   wavlm_layermean  AUC 0.928 [0.843,0.998]
+italian_pvs_read   egemaps          AUC 0.948 [0.865,0.995]
+italian_pvs_read   concat           AUC 0.944 [0.871,1.000]

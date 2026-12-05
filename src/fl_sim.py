@@ -66,9 +66,9 @@ class GatedFusion(nn.Module):
         self.out = nn.Linear(d, 1)
 
     def forward(self, x, h):
-        g = torch.sigmoid(self.G(torch.cat([x, h], 1)))
+        g = torch.sigmoid(self.G(torch.cat([x, h], -1)))
         z = g * torch.relu(self.A(x)) + (1 - g) * torch.relu(self.B(h))
-        return self.out(self.drop(z)).squeeze(1)
+        return self.out(self.drop(z)).squeeze(-1)
 
 
 class Hybrid(nn.Module):

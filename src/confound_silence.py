@@ -73,9 +73,14 @@ def extract(ds):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--datasets", nargs="+", default=DATASETS)
+    ap.add_argument("--no-eval", action="store_true")
+    args = ap.parse_args()
     torch.set_num_threads(4)
     rows = []
-    for ds in DATASETS:
+    for ds in args.datasets:
         t0 = time.time()
         meta, W, E = extract(ds)
         print(f"[{ds}] silence extraction {time.time() - t0:.0f}s", flush=True)
@@ -86,6 +91,9 @@ def main():
             keep &= (meta["group"] != "YHC").values
         meta.to_parquet(FEAT / f"{ds}_silence_meta.parquet", index=False)
         np.savez_compressed(FEAT / f"{ds}_silence_feats.npz", wavlm=W, egemaps=E)
+        if args.no_eval:
+            print(f"[{ds}] saved; recordings with >=0.3 s silence: {int(np.isfinite(W).all(1).sum())}/{len(W)}")
+            continue
         m = meta[keep].reset_index(drop=True)
         Wk, Ek = W[keep], np.nan_to_num(E[keep])
         sil = meta[keep].groupby("label").silence_s.describe()[["count", "mean", "50%"]]
@@ -98,7 +106,8 @@ def main():
                  "mean_silence_s_pd": float(m[m.label == 1].silence_s.mean()), **r}
             print(f"{ds:18s} {fname:16s} AUC {r['auc']:.3f} [{r['auc_ci_lo']:.3f},{r['auc_ci_hi']:.3f}]", flush=True)
             rows.append(r)
-    pd.DataFrame(rows).to_csv(ROOT / "results" / "confound_silence.csv", index=False, float_format="%.4f")
+    if rows:
+        pd.DataFrame(rows).to_csv(ROOT / "results" / "confound_silence.csv", index=False, float_format="%.4f")
 
 
 if __name__ == "__main__":

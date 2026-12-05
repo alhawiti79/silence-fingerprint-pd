@@ -1,0 +1,6 @@
+.venv/
+data/
+downloads/
+models/
+features/*.npz
+__pycache__/

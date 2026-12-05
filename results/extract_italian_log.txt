@@ -1,0 +1,17 @@
+models loaded in 34.2s
+[italian_pvs] 1/124 38.3s audio, elapsed 41s
+[italian_pvs] 11/124 44.1s audio, elapsed 501s
+[italian_pvs] 21/124 50.7s audio, elapsed 992s
+[italian_pvs] 31/124 102.3s audio, elapsed 1498s
+[italian_pvs] 41/124 58.0s audio, elapsed 2141s
+[italian_pvs] 51/124 60.0s audio, elapsed 2921s
+[italian_pvs] 61/124 69.7s audio, elapsed 3583s
+[italian_pvs] 71/124 93.6s audio, elapsed 4304s
+[italian_pvs] 81/124 87.6s audio, elapsed 4991s
+[italian_pvs] 91/124 89.1s audio, elapsed 5484s
+[italian_pvs] 101/124 64.2s audio, elapsed 5991s
+[italian_pvs] 111/124 113.2s audio, elapsed 6618s
+[italian_pvs] 121/124 66.1s audio, elapsed 6985s
+[italian_pvs] done: 124 files, 142.5 min audio in 7083s
+         dataset  n_files  audio_hours  extract_seconds      rtf
+italian_pvs_read      124     2.375825      7083.069973 0.828142

@@ -1,0 +1,29 @@
+# pd-fedlo — Language-invariant, privacy-preserving FL for cross-lingual PD detection from speech
+
+Local experiment workspace. Raw audio, downloads, model caches and feature arrays are **not** tracked (see `.gitignore`).
+
+## Layout
+- `data/` — raw datasets (untracked)
+  - `mdvr_kcl/` — MDVR-KCL, English (UK), Zenodo 2867216, CC BY 4.0
+  - `iyer_figshare/` — Iyer et al. 2023, figshare 23849127, sustained /a/ over the phone, CC BY 4.0
+- `downloads/rmit/` — RMIT "Screening PD using sustained phonemes" (figshare 12618755, CC BY-NC-ND 4.0).
+  80 subjects (IDs 201–281). **No PD/HC labels are included**, so it is unusable until the labels come from the authors.
+- `src/pd_datasets.py` — dataset indexers (dataset, language, speaker_id, label, task, file)
+- `src/extract_features.py` — 16 kHz mono; WavLM-base-plus 13-layer mean-pooled (13×768), eGeMAPSv02 functionals (88),
+  VoxLingua107 ECAPA language-ID embedding (256) + predicted language; 10 s windows averaged (duration-weighted).
+  Outputs `features/<ds>_meta.parquet` + `features/<ds>_feats.npz`.
+- `src/baselines.py` — speaker-independent StratifiedGroupKFold(5) × 5 seeds, logistic regression (C tuned by inner grouped CV),
+  speaker-level AUC / F1 / balanced accuracy with 95% speaker-bootstrap CIs → `results/baselines.csv`.
+
+## Not downloadable without login or request
+- Italian Parkinson's Voice and Speech (IEEE DataPort, CC BY 4.0): needs an IEEE DataPort login.
+- NeuroVoz (Castilian Spanish, Zenodo 10777657): restricted access, needs a request.
+
+## Run
+```
+py -3.11 -m venv .venv
+.venv\Scripts\pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+.venv\Scripts\pip install transformers soundfile librosa scikit-learn pandas pyarrow opensmile flwr opacus speechbrain
+$env:HF_HOME="$PWD\models\hf"; .venv\Scripts\python src\extract_features.py
+.venv\Scripts\python src\baselines.py
+```

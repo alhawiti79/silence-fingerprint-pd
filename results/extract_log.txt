@@ -1,0 +1,66 @@
+﻿.\.venv\Scripts\python.exe : Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to 
+enable higher rate limits and faster downloads.
+At line:1 char:359
++ ... models\hf"; .\.venv\Scripts\python.exe src\extract_features.py --data ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: You ar...ster downloads.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+<repo>\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` 
+cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in 
+<repo>\models\hf\hub\models--microsoft--wavlm-base-plus. Caching files will still work but in a 
+degraded version that might require more space on your disk. This warning can be disabled by setting the 
+`HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see 
+https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In 
+order to activate developer mode, see this article: 
+https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+<repo>\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` 
+cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in 
+<repo>\models\hf\hub. Caching files will still work but in a degraded version that might require more 
+space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment 
+variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In 
+order to activate developer mode, see this article: 
+https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+
+Loading weights:   0%|          | 0/248 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 248/248 [00:00<00:00, 8903.20it/s]
+<repo>\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` 
+cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in 
+<repo>\models\hf\hub\models--speechbrain--lang-id-voxlingua107-ecapa. Caching files will still work but 
+in a degraded version that might require more space on your disk. This warning can be disabled by setting the 
+`HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see 
+https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In 
+order to activate developer mode, see this article: 
+https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+models loaded in 93.7s
+CategoricalEncoder.expect_len was never called: assuming category count of 107 to be correct! Sanity check your 
+encoder using `.expect_len`. Ensure that downstream code also uses the correct size. If you are sure this does not 
+apply to you, use `.ignore_len`.
+[iyer_figshare] 1/81 5.5s audio, elapsed 33s
+[iyer_figshare] 11/81 5.1s audio, elapsed 51s
+[iyer_figshare] 21/81 3.9s audio, elapsed 66s
+[iyer_figshare] 31/81 4.1s audio, elapsed 86s
+[iyer_figshare] 41/81 3.7s audio, elapsed 104s
+[iyer_figshare] 51/81 3.2s audio, elapsed 119s
+[iyer_figshare] 61/81 1.7s audio, elapsed 139s
+[iyer_figshare] 71/81 4.0s audio, elapsed 154s
+[iyer_figshare] 81/81 1.9s audio, elapsed 173s
+[iyer_figshare] done: 81 files, 4.5 min audio in 173s
+[mdvr_kcl] 1/73 151.1s audio, elapsed 65s
+[mdvr_kcl] 11/73 170.6s audio, elapsed 778s
+[mdvr_kcl] 21/73 158.6s audio, elapsed 1886s
+[mdvr_kcl] 31/73 141.9s audio, elapsed 2690s
+[mdvr_kcl] 41/73 184.5s audio, elapsed 3443s
+[mdvr_kcl] 51/73 150.2s audio, elapsed 4396s
+[mdvr_kcl] 61/73 128.3s audio, elapsed 5304s
+[mdvr_kcl] 71/73 105.4s audio, elapsed 6282s
+[mdvr_kcl] done: 73 files, 172.0 min audio in 6449s
+      dataset  n_files  audio_hours  extract_seconds      rtf
+iyer_figshare       81     0.074792       173.076836 0.642808
+     mdvr_kcl       73     2.866248      6449.472394 0.625040

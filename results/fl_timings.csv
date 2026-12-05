@@ -1,2 +1,16 @@
 regime,method,seconds
-loco,hybrid_central,49.1
+within,local,72.2
+within,central,68.3
+within,central_lo,68.0
+within,fedavg,86.2
+within,fedprox,108.6
+within,fedavg_lo,79.9
+within,hybrid_central,219.4
+within,hybrid_fedavg,351.0
+loco,central,33.5
+loco,central_lo,32.7
+loco,fedavg,38.9
+loco,fedprox,54.1
+loco,fedavg_lo,40.3
+loco,hybrid_central,107.9
+loco,hybrid_fedavg,158.0

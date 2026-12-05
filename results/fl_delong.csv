@@ -1,1 +1,13 @@
-
+regime,client,method_a,method_b,auc_a,auc_b,z,p
+within,mdvr_en,fedavg_lo,fedavg,0.8835,0.8409,1.1168,0.2641
+within,mdvr_en,central_lo,central,0.9034,0.8949,0.3082,0.7579
+within,pvs_it,fedavg_lo,fedavg,0.9830,0.9643,0.9780,0.3281
+within,pvs_it,central_lo,central,0.9660,0.9694,-0.8234,0.4103
+within,iyer_en,fedavg_lo,fedavg,0.7500,0.7628,-0.3879,0.6981
+within,iyer_en,central_lo,central,0.7616,0.7835,-0.7254,0.4682
+loco,mdvr_en,fedavg_lo,fedavg,0.6619,0.7188,-1.0058,0.3145
+loco,mdvr_en,central_lo,central,0.6619,0.7244,-1.4222,0.1550
+loco,pvs_it,fedavg_lo,fedavg,0.8146,0.8435,-1.3181,0.1875
+loco,pvs_it,central_lo,central,0.8231,0.7432,2.1251,0.0336
+loco,iyer_en,fedavg_lo,fedavg,0.5457,0.4707,1.0058,0.3145
+loco,iyer_en,central_lo,central,0.5659,0.6433,-1.2146,0.2245

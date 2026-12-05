@@ -6,6 +6,9 @@ Local experiment workspace. Raw audio, downloads, model caches and feature array
 - `data/` — raw datasets (untracked)
   - `mdvr_kcl/` — MDVR-KCL, English (UK), Zenodo 2867216, CC BY 4.0
   - `iyer_figshare/` — Iyer et al. 2023, figshare 23849127, sustained /a/ over the phone, CC BY 4.0
+  - `italian_pvs/` — Italian Parkinson's Voice and Speech (Dimauro et al. 2017), from the HF mirror
+    birgermoell/Italian_Parkinsons_Voice_and_Speech, CC BY 4.0. 15 YHC / 22 EHC / 28 PD; YHC is excluded from experiments.
+    Some PD folder names repeat across sub-folders; CV groups by name (`group_id`) to be safe.
 - `downloads/rmit/` — RMIT "Screening PD using sustained phonemes" (figshare 12618755, CC BY-NC-ND 4.0).
   80 subjects (IDs 201–281). **No PD/HC labels are included**, so it is unusable until the labels come from the authors.
 - `src/pd_datasets.py` — dataset indexers (dataset, language, speaker_id, label, task, file)
@@ -16,7 +19,7 @@ Local experiment workspace. Raw audio, downloads, model caches and feature array
   speaker-level AUC / F1 / balanced accuracy with 95% speaker-bootstrap CIs → `results/baselines.csv`.
 
 ## Not downloadable without login or request
-- Italian Parkinson's Voice and Speech (IEEE DataPort, CC BY 4.0): needs an IEEE DataPort login.
+- Italian Parkinson's Voice and Speech on IEEE DataPort needs a login (the HF mirror above was used instead).
 - NeuroVoz (Castilian Spanish, Zenodo 10777657): restricted access, needs a request.
 
 ## Run

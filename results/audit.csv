@@ -1,0 +1,8 @@
+check,site,auc,ci_lo,ci_hi,n_speakers,note,within_auc,gap
+silence_probe,mdvr_en,0.7290,0.5761,0.8654,38.0000,,,
+silence_probe,pvs_it,0.9415,0.8670,0.9980,49.0000,,,
+silence_probe,iyer_en,,,,,skipped (19 recordings with silence),,
+site_decodability,all,1.0000,,,,,,
+leave_one_site_out,mdvr_en,0.7983,0.6093,0.9412,,,0.8750,0.0767
+leave_one_site_out,pvs_it,0.8867,0.7807,0.9677,,,0.9741,0.0874
+leave_one_site_out,iyer_en,0.4749,0.3542,0.5978,,,0.7441,0.2692

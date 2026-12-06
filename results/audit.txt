@@ -1,0 +1,6 @@
+Shortcut audit
+thresholds: {'silence_auc_lo': 0.6, 'site_auc': 0.9, 'loso_gap': 0.1}
+
+[FLAG] pvs_it: the label is predictable from silence alone (AUC 0.94, 95% CI 0.87-1.00). Recording conditions differ between groups.
+[FLAG] Recording site is decodable from the speech features (macro AUC 1.00); pooled or federated models can exploit site identity.
+[FLAG] iyer_en: AUC drops from 0.74 (within-site CV) to 0.47 on an unseen site (gap 0.27).

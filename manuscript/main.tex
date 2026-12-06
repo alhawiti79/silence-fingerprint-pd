@@ -1,34 +1,28 @@
-% Draft for Applied Intelligence (Springer Nature).
-% The Springer Nature LaTeX template (sn-jnl.cls) was not available offline on the build machine; this draft uses
-% the standard article class with the same section structure. To switch: \documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
-% and move title/author/abstract into the template's front-matter macros.
-\documentclass[11pt]{article}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage[a4paper,margin=2.5cm]{geometry}
-\usepackage{amsmath,amssymb}
+% Manuscript for Applied Intelligence (Springer Nature), Springer Nature LaTeX template v3.1 (December 2024).
+% sn-jnl.cls and sn-mathphys-num.bst come from the official template package (see manuscript/README.md).
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
 \usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
 \usepackage{booktabs}
 \usepackage{xcolor}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage[hidelinks]{hyperref}
-\usepackage{caption}
+\usepackage{textcomp}
+\usepackage{url}
 \usepackage{microtype}
 \setlength{\emergencystretch}{2em}
 \input{generated/numbers.tex}
-
-\title{Near-Free Privacy and Label-Free Calibration for Cross-Site Federated Parkinson's Speech Detection: A Silence-Fingerprint Audit-and-Adapt Framework}
-\author{Khaled M. Alhawiti\\[2pt]
-\small Faculty of Computers and Information Systems, University of Tabuk, Tabuk, Saudi Arabia\\
-\small \texttt{Khalhawiti@ut.edu.sa} \quad ORCID: 0009-0005-4529-1301}
-\date{}
+\raggedbottom
 
 \begin{document}
-\maketitle
 
-\begin{abstract}
-Federated learning (FL) is often proposed for speech-based Parkinson's disease (PD) detection because recordings are
+\title[Silence as a Site Fingerprint]{Silence as a Site Fingerprint: Private, Label-Free Adaptation and Shortcut
+Auditing for Federated Parkinson's Speech Detection}
+
+\author*[1]{\fnm{Khaled M.} \sur{Alhawiti}}\email{Khalhawiti@ut.edu.sa}
+
+\affil*[1]{\orgdiv{Faculty of Computers and Information Systems}, \orgname{University of Tabuk},
+\orgaddress{\city{Tabuk}, \country{Saudi Arabia}}}
+
+\abstract{Federated learning (FL) is often proposed for speech-based Parkinson's disease (PD) detection because recordings are
 identifying health data that hospitals cannot pool. Two questions are rarely answered: does the federated model leak
 who took part, and does it work at a hospital that did not take part? Using three open corpora (English MDVR-KCL,
 Italian PVS, English telephone vowels), frozen WavLM and eGeMAPS features, and pre-registered leave-one-site-out
@@ -42,11 +36,12 @@ calibration: setting the decision threshold on a new site by quantile matching r
 that sees only silence predicts the diagnosis with AUC \R{sil-ita-egemaps} on the Italian corpus, and the site is
 decodable with AUC \R{audit-site}; we release a reusable audit tool. On the benchmark, unseen-site AUC is
 \R{fl-loco-fedavg}--\R{fl-loco-fedprox} for FedAvg/FedProx; centring features on silence statistics gives the best
-mean (\R{mit-fedprox_sil_center-mean}), but this gain is modest and fragile. Five negative results are reported.
-\end{abstract}
+mean (\R{mit-fedprox_sil_center-mean}), but this gain is modest and fragile. Five negative results are reported.}
 
-\noindent\textbf{Keywords:} Parkinson's disease; speech; federated learning; differential privacy; shortcut learning;
-domain shift; membership inference
+\keywords{Parkinson's disease, speech, federated learning, differential privacy, shortcut learning, domain shift,
+membership inference}
+
+\maketitle
 
 % =====================================================================================================================
 \section{Introduction}\label{sec:intro}
@@ -297,11 +292,11 @@ repeat across sub-folders, so cross-validation groups same-name folders together
 al.~\cite{iyer2023,iyerdata} contains sustained /a/. In total \R{audio-hours}\,h of audio were processed on a
 four-thread laptop CPU without a GPU (real-time factor \R{rtf-min}--\R{rtf-max}).
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\small
 \caption{Corpora and subsets used. Counts are recordings and speakers after exclusions.}\label{tab:data}
-\input{generated/tab_datasets.tex}
-\end{table}
+\resizebox{\linewidth}{!}{\input{generated/tab_datasets.tex}}
+\end{table*}
 
 \paragraph{Protocols.} Within-site results use stratified, speaker-grouped five-fold cross-validation repeated with
 five seeds; logistic-regression baselines use scikit-learn~\cite{sklearn} with the inverse regularisation strength
@@ -360,11 +355,11 @@ than self-supervised embeddings, which motivates keeping both inputs in the fede
 balanced accuracy shows that a cross-site evaluation that reports only AUC hides a calibration problem that a deployed
 system cannot ignore; Section~\ref{sec:calres} returns to this with label-free calibration.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\small
 \caption{Cross-language read-speech AUC. +LO: language-orthogonal projection fitted on training healthy controls.}\label{tab:cross}
-\input{generated/tab_cross.tex}
-\end{table}
+\resizebox{\linewidth}{!}{\input{generated/tab_cross.tex}}
+\end{table*}
 
 \subsection{Federated learning within and across sites}
 Table~\ref{tab:fl} summarises the federated comparison. Within sites, all methods lie between \R{fl-within-fedavg}
@@ -418,6 +413,13 @@ With silence centring, a 0.5 threshold assigned every MDVR-KCL speaker to one cl
 Quantile matching raised BAcc to \R{cal-sc-mdvr-q} on MDVR-KCL and from \R{cal-sc-ita-fixed} to \R{cal-sc-ita-q} on the
 Italian site (Table~\ref{tab:cal}). EM prior-shift adaptation was unstable: its prevalence estimate collapsed below
 0.15 or above 0.85 in \R{cal-em-collapse} of \R{cal-em-n} cases.
+
+The failure mode of the fixed threshold is visible in the rate of positive predictions: on new sites the inherited
+threshold frequently labelled almost all speakers as patients, or almost none, so that sensitivity and specificity
+traded off to the extremes while AUC remained respectable. Quantile matching enforces a positive rate close to the
+training prevalence by construction, which is what removes this failure. Calibration cannot, however, improve a poor
+ranking: on the telephone-vowel site, where AUC was near chance, balanced accuracy stayed close to chance under every
+rule. Calibration is therefore a necessary complement to, not a substitute for, representations that transfer.
 
 \begin{table}[t]
 \centering\small
@@ -482,11 +484,11 @@ MDVR-KCL and Italian.
 \item \textbf{SC-FiLM} did not outperform plain silence centring, and EM prior-shift calibration was unstable.
 \end{enumerate}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\small
 \caption{FedLO-silence on unseen sites (selected configuration, AUC, DeLong vs FedAvg).}\label{tab:flos}
 \resizebox{\linewidth}{!}{\input{generated/tab_flos.tex}}
-\end{table}
+\end{table*}
 
 % =====================================================================================================================
 \section{Discussion}\label{sec:discussion}
@@ -631,6 +633,16 @@ remain modest and fragile, and our negative results show that linear projections
 site signal. We recommend that federated PD-speech studies report silence-only probes and leave-one-site-out results
 alongside within-site accuracy.
 
+Several directions follow from these results. The most direct is scale: with more sites and more speakers per site,
+the privacy contrast should narrow because DP-SGD noise shrinks with the number of speakers, and it is important to
+know at what federation size training-time DP becomes affordable for PD speech. A second direction is the composition
+of guarantees: a deployed system that both trains a model and releases fingerprints needs a single privacy account,
+combined with secure aggregation. A third is protocol design: recording a fixed stretch of silence before and after
+each task would turn the fingerprint from an accident of the data into a controlled measurement of the recording
+chain, which could be monitored over time and used for quality control. Finally, the audit should be applied to the
+larger, access-controlled corpora that we could not use here; if their within-site results also carry a strong
+silence component, the case for routine shortcut auditing in clinical speech research becomes stronger still.
+
 % =====================================================================================================================
 \section*{Declarations}
 \paragraph{Funding.} This research received no external funding.
@@ -650,6 +662,5 @@ manuscript. All experimental designs, pre-registered analysis plans, results and
 and approved by the author, who takes full responsibility for the content of this article. No AI tool is listed as an
 author, and all reported numbers are generated automatically from the released code and result files.
 
-\bibliographystyle{unsrtnat}
 \bibliography{refs}
 \end{document}

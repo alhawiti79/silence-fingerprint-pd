@@ -1,7 +1,7 @@
-# Near-free privacy and label-free calibration for cross-site federated Parkinson's speech detection
+# Silence as a site fingerprint: private, label-free adaptation and shortcut auditing for federated Parkinson's speech detection
 
-Code for the paper *"Near-Free Privacy and Label-Free Calibration for Cross-Site Federated Parkinson's Speech
-Detection: A Silence-Fingerprint Audit-and-Adapt Framework"* (K. M. Alhawiti, under review).
+Code for the paper *"Silence as a Site Fingerprint: Private, Label-Free Adaptation and Shortcut Auditing for
+Federated Parkinson's Speech Detection"* (K. M. Alhawiti, under review).
 
 It contains feature extraction, the federated simulation (FedAvg, FedProx, FedLO, mitigations), per-speaker DP-SGD,
 membership-inference attacks, differentially private release of silence fingerprints, label-free threshold

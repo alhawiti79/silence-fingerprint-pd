@@ -18,7 +18,7 @@ print("cited but missing in bib:", sorted(cited - keys) or "none")
 print("in bib but never cited:", sorted(keys - cited) or "none")
 ver = re.findall(r"@\w+\{([^,]+),[^@]*?VERIFY", bib, flags=re.S)
 print("bib entries flagged VERIFY:", ver)
-abstract = re.search(r"\\begin\{abstract\}(.+?)\\end\{abstract\}", tex, re.S).group(1)
+abstract = (re.search(r"\\begin\{abstract\}(.+?)\\end\{abstract\}", tex, re.S) or re.search(r"\\abstract\{(.+?)\}\s*\\keywords", tex, re.S)).group(1)
 
 
 def words(s):
@@ -30,6 +30,6 @@ def words(s):
     return len([w for w in s.split() if re.search(r"[A-Za-z0-9]", w)])
 
 
-body = tex.split(r"\begin{document}")[1].split(r"\bibliographystyle")[0]
+body = tex.split(r"\maketitle")[1].split(r"\bibliography{")[0]
 print("abstract words:", words(abstract))
 print("body words (incl. captions, excl. tables/refs):", words(body))

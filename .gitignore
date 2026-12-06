@@ -33,3 +33,7 @@ manuscript/*.out
 manuscript/*.synctex.gz
 manuscript/*.fls
 manuscript/*.fdb_latexmk
+
+# Springer Nature template files (download separately, see manuscript/README.md)
+manuscript/sn-jnl.cls
+manuscript/*.bst

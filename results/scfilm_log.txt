@@ -1,0 +1,25 @@
+﻿[mdvr_en] SC-FiLM selected ('rec', 8) {('rec', 8): 0.7457341269841269, ('rec', 32): 0.6825396825396826, ('site', 8): 0.7042906746031747, ('site', 32): 0.7012648809523809} (53s)
+[mdvr_en] fedprox              AUC 0.765 [0.570,0.924] BAcc 0.729
+[mdvr_en] fedavg_sil_center    AUC 0.840 [0.682,0.960] BAcc 0.500
+[mdvr_en] fedprox_sil_center   AUC 0.830 [0.668,0.952] BAcc 0.500
+[mdvr_en] fedavg_dann          AUC 0.771 [0.588,0.927] BAcc 0.584
+[mdvr_en] fedprox_dann         AUC 0.768 [0.589,0.918] BAcc 0.602
+[mdvr_en] fedavg_scfilm        AUC 0.820 [0.663,0.944] BAcc 0.553
+[mdvr_en] fedprox_scfilm       AUC 0.808 [0.649,0.939] BAcc 0.588
+[pvs_it] SC-FiLM selected ('rec', 8) {('rec', 8): 0.6889501633986927, ('rec', 32): 0.6470077614379086, ('site', 8): 0.6401450163398693, ('site', 32): 0.6587418300653595} (54s)
+[pvs_it] fedprox              AUC 0.860 [0.734,0.959] BAcc 0.651
+[pvs_it] fedavg_sil_center    AUC 0.847 [0.723,0.945] BAcc 0.796
+[pvs_it] fedprox_sil_center   AUC 0.852 [0.727,0.951] BAcc 0.779
+[pvs_it] fedavg_dann          AUC 0.890 [0.775,0.972] BAcc 0.806
+[pvs_it] fedprox_dann         AUC 0.879 [0.756,0.967] BAcc 0.803
+[pvs_it] fedavg_scfilm        AUC 0.838 [0.713,0.935] BAcc 0.629
+[pvs_it] fedprox_scfilm       AUC 0.802 [0.661,0.917] BAcc 0.568
+[iyer_en] SC-FiLM selected ('rec', 32) {('rec', 8): 0.7933626575630252, ('rec', 32): 0.8266806722689075, ('site', 8): 0.772780987394958, ('site', 32): 0.7241662289915967} (47s)
+[iyer_en] fedprox              AUC 0.587 [0.477,0.693] BAcc 0.516
+[iyer_en] fedavg_sil_center    AUC 0.543 [0.427,0.654] BAcc 0.530
+[iyer_en] fedprox_sil_center   AUC 0.551 [0.436,0.668] BAcc 0.527
+[iyer_en] fedavg_dann          AUC 0.476 [0.384,0.563] BAcc 0.486
+[iyer_en] fedprox_dann         AUC 0.511 [0.414,0.604] BAcc 0.504
+[iyer_en] fedavg_scfilm        AUC 0.497 [0.377,0.612] BAcc 0.469
+[iyer_en] fedprox_scfilm       AUC 0.520 [0.414,0.624] BAcc 0.527
+total 984s

@@ -242,7 +242,10 @@ def privacy():
     put("fp-trace-min", f2(fa.attack_auc.min())); put("fp-trace-max", f2(fa.attack_auc.max()))
     put("fp-trace-inf-max", f2(fa[np.isinf(fa.epsilon)].attack_auc.max()))
     put("fp-ita-05", f2(fu[(fu.held_out == "pvs_it") & np.isclose(fu.epsilon, 0.5)].auc.iloc[0]))
-    put("fp-ita-inf", f2(fu[(fu.held_out == "pvs_it") & np.isinf(fu.epsilon)].auc.iloc[0]))
+    for tag, sel in (("05", np.isclose(fu.epsilon, 0.5)), ("inf", np.isinf(fu.epsilon))):
+        put(f"fp-mean-{tag}", f2(fu[sel].auc.mean()))
+        put(f"fp-mdvr-{tag}", f2(fu[sel & (fu.held_out == "mdvr_en")].auc.iloc[0]))
+    put("fp-ita-inf", f2(fu[(fu.held_out == "pvs_it") &np.isinf(fu.epsilon)].auc.iloc[0]))
     # figure: privacy-utility
     fig, ax = plt.subplots(figsize=(5.2, 3.0))
     xs = {0.5: 0, 1.0: 1, 2.0: 2, 4.0: 3, 8.0: 4, np.inf: 5.3}

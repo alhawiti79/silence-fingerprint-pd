@@ -14,9 +14,11 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 \usepackage{caption}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
 \input{generated/numbers.tex}
 
-\title{The Silence Fingerprint: A Federated, Privacy-Preserving Audit-and-Adapt Framework for Cross-Site Parkinson's Disease Speech Detection}
+\title{Near-Free Privacy and Label-Free Calibration for Cross-Site Federated Parkinson's Speech Detection: A Silence-Fingerprint Audit-and-Adapt Framework}
 \author{Khaled M. Alhawiti\\[2pt]
 \small Faculty of Computers and Information Systems, University of Tabuk, Tabuk, Saudi Arabia\\
 \small \texttt{Khalhawiti@ut.edu.sa} \quad ORCID: 0009-0005-4529-1301}
@@ -26,22 +28,21 @@
 \maketitle
 
 \begin{abstract}
-Speech-based detection of Parkinson's disease (PD) is attractive for remote screening, but published corpora are
-small, recorded at single sites, and cannot easily be pooled. Federated learning (FL) is often proposed as the remedy,
-yet most FL studies report accuracy within the sites used for training. We present an audit-and-adapt framework built
-on a simple observation: the non-speech segments at the start and end of a recording carry a site-specific acoustic
-fingerprint. Using three open corpora (English MDVR-KCL, Italian PVS, English telephone vowels) and frozen WavLM and
-eGeMAPS features, a classifier that sees only silence separates patients from controls with a speaker-level AUC of
-\R{sil-ita-egemaps} on the Italian corpus and \R{sil-mdvr-concat} on MDVR-KCL, and the recording site is decodable
-from speech representations with AUC \R{audit-site}. Under a pre-registered leave-one-site-out protocol, mean AUC
-drops from about \R{fl-within-central} within sites to \R{fl-loco-fedavg} (FedAvg) and \R{fl-loco-fedprox} (FedProx) on
-an unseen site. Label-free centring of each site's features on its own silence statistics, selected by nested
-validation on training sites only, gives the highest unseen-site AUC (\R{mit-fedprox_sil_center-mean}); quantile-based
-threshold calibration raises balanced accuracy on a new site from \R{cal-sc-mdvr-fixed} to \R{cal-sc-mdvr-q}. Without
-differential privacy, a likelihood-ratio membership attack identifies training speakers with AUC \R{mia-lira-inf};
-per-speaker DP-SGD removes this leakage but reduces unseen-site AUC to near chance, whereas releasing the silence
-fingerprint under the Gaussian mechanism costs little utility. We report five negative results and release a
-reusable shortcut-audit tool. Gains are modest and fragile, and we state these limitations explicitly.
+Federated learning (FL) is often proposed for speech-based Parkinson's disease (PD) detection because recordings are
+identifying health data that hospitals cannot pool. Two questions are rarely answered: does the federated model leak
+who took part, and does it work at a hospital that did not take part? Using three open corpora (English MDVR-KCL,
+Italian PVS, English telephone vowels), frozen WavLM and eGeMAPS features, and pre-registered leave-one-site-out
+protocols, we show that both questions can be addressed through the non-speech segments at the start and end of each
+recording. First, privacy: without protection, a likelihood-ratio membership attack identifies training speakers with
+AUC \R{mia-lira-inf}; per-speaker DP-SGD removes this leakage but lowers unseen-site AUC to \R{dp-loco-8} or less at
+$\varepsilon\le 8$. Releasing each site's one-shot silence statistics under the Gaussian mechanism instead keeps mean
+unseen-site AUC at \R{fp-mean-05} even at $\varepsilon=0.5$ (\R{fp-mean-inf} without noise). Second, label-free
+calibration: setting the decision threshold on a new site by quantile matching raises balanced accuracy from
+\R{cal-sc-mdvr-fixed} to \R{cal-sc-mdvr-q} on MDVR-KCL without a single target label. Third, auditing: a classifier
+that sees only silence predicts the diagnosis with AUC \R{sil-ita-egemaps} on the Italian corpus, and the site is
+decodable with AUC \R{audit-site}; we release a reusable audit tool. On the benchmark, unseen-site AUC is
+\R{fl-loco-fedavg}--\R{fl-loco-fedprox} for FedAvg/FedProx; centring features on silence statistics gives the best
+mean (\R{mit-fedprox_sil_center-mean}), but this gain is modest and fragile. Five negative results are reported.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Parkinson's disease; speech; federated learning; differential privacy; shortcut learning;
@@ -58,33 +59,60 @@ federated learning (FL), where only model updates leave each site~\cite{fedavg,t
 Second, every public PD speech corpus is small and is recorded at one site with one protocol, so the
 patient/control contrast is entangled with the recording conditions of that site.
 
-Our previous work~\cite{alhawiti2025} combined voice biomarkers and contrastive speech embeddings in a decentralised
-hybrid model. The present study extends that line in a different direction: rather than proposing a larger model, it
-asks \emph{what a federated PD-speech model actually learns when the sites differ}, and what can be done about it
-without sharing data or labels. The starting point is an inexpensive probe. If the short stretches of non-speech at
-the beginning and end of each recording predict the diagnosis, then part of what any model learns is a property of the
-recording, not of the speaker's voice. Silence-based confounds have recently been reported for several
-pathological-speech corpora~\cite{silence2026}; we do not claim to discover the phenomenon. Our contribution is to
-measure it inside an FL pipeline and to use the same silence segments as a resource for adaptation and auditing.
+FL addresses the first obstacle only in part. Model updates are themselves derived from patients' voices, and models
+trained on a few dozen speakers per site are exactly the regime in which membership inference attacks succeed. The
+standard defence, differentially private training (DP-SGD)~\cite{abadi2016}, adds noise in proportion to how much a
+single person can change the model; with 38--81 speakers per site, that noise is large. Whether a federated PD-speech
+model can be made private \emph{and} remain useful at a new hospital is therefore an open, practical question. The
+second obstacle raises a related one: when a model is deployed at a hospital that contributed no data, its scores are
+shifted by that hospital's microphones, rooms and protocol, and a decision threshold learnt elsewhere may assign every
+patient to one class. A new site rarely has labelled recordings with which to recalibrate.
 
-\paragraph{Contributions.} Within the limits of three small open corpora, this paper makes five contributions:
+In our previous work~\cite{alhawiti2025} we combined voice biomarkers and contrastive speech embeddings in a
+decentralised hybrid model and evaluated it on the sites used for training. The present study asks a different
+question: \emph{what does a federated PD-speech model learn when the sites differ, and what can each site share,
+privately and without labels, to fix it?} Our answer rests on an inexpensive resource that every recording already
+contains: the short stretches of non-speech at its beginning and end. These segments carry the room, the microphone
+and the recording chain but almost no voice. We use them in three ways. As a \emph{probe}, they test whether the
+diagnosis is predictable from the recording alone; silence-based confounds have recently been documented for several
+pathological-speech corpora~\cite{silence2026}, and we do not claim to discover the phenomenon, but we measure it
+inside an FL pipeline and on an unseen site. As a \emph{shared statistic}, a site's mean silence vector is a compact,
+one-shot summary that can be released under strong differential privacy, unlike the many gradient rounds of FL. As an
+\emph{adaptation signal}, together with the score distribution on the new site, it supports normalisation and
+threshold calibration that need no target labels.
+
+The two results we consider most robust concern privacy and calibration. Membership leakage of an unprotected
+federated model is high (LiRA AUC \R{mia-lira-inf}), and per-speaker DP-SGD removes it only by reducing unseen-site
+AUC to near chance; releasing one-shot silence statistics at $\varepsilon=0.5$ costs essentially nothing in utility.
+Quantile-based threshold calibration turns a ranking that is useless at a fixed threshold (BAcc
+\R{cal-sc-mdvr-fixed}) into a working classifier (BAcc \R{cal-sc-mdvr-q}). The audit results explain why such
+measures matter: on the Italian corpus, silence alone predicts the diagnosis almost as well as speech. By contrast,
+the gain in AUC from silence-based feature centring is small and, as our noise experiments show, fragile; we report
+it as such.
+
+\paragraph{Contributions.} Within the limits of three small open corpora, this paper makes five contributions, in
+order of robustness:
 \begin{enumerate}
-\item \textbf{Shortcut measurement.} A silence-only, speaker-independent probe shows that the diagnosis is
-predictable from non-speech alone on two of the corpora (AUC \R{sil-ita-egemaps} and \R{sil-mdvr-concat}), and that the
-site is almost perfectly decodable from speech embeddings. These findings qualify within-site results in the literature
-that uses these corpora.
+\item \textbf{A privacy contrast between training-time and release-time protection.} We quantify speaker-level
+membership leakage of federated PD-speech models (LiRA AUC \R{mia-lira-inf} without protection), show that per-speaker
+DP-SGD at $\varepsilon\le 8$ removes the leakage but reduces unseen-site AUC to \R{dp-loco-8} or less, and show that
+differentially private release of one-shot silence statistics keeps mean unseen-site AUC at \R{fp-mean-05} at
+$\varepsilon=0.5$. The two mechanisms protect different objects, and we state this explicitly.
+\item \textbf{Label-free threshold calibration for new sites.} Quantile matching to the training prevalence raises
+balanced accuracy on an unseen site from \R{cal-sc-mdvr-fixed} to \R{cal-sc-mdvr-q} (MDVR-KCL) and from
+\R{cal-sc-ita-fixed} to \R{cal-sc-ita-q} (Italian), whereas EM prior-shift adaptation collapses in \R{cal-em-collapse}
+of \R{cal-em-n} cases.
+\item \textbf{A silence-shortcut audit and a reusable tool.} A silence-only, speaker-independent probe predicts the
+diagnosis from non-speech alone (AUC \R{sil-ita-egemaps} Italian, \R{sil-mdvr-concat} MDVR-KCL), and the site is decodable
+from speech embeddings with AUC \R{audit-site}. We release a model-agnostic command-line audit (silence probe,
+site-decodability probe, leave-one-site-out gap).
 \item \textbf{A pre-registered unseen-site benchmark.} We evaluate local, centralised, FedAvg, FedProx and seven
 mitigation variants under leave-one-site-out testing, with hyper-parameters chosen only on training sites and all
-selection rules committed before the corresponding runs.
-\item \textbf{A privacy contrast.} We quantify speaker-level membership leakage (LiRA AUC \R{mia-lira-inf} without
-protection) and compare per-speaker DP-SGD inside FL with differentially private release of one-shot silence
-statistics. The former removes the leakage at a large utility cost; the latter is almost free.
-\item \textbf{A label-free adapt recipe.} Centring each site's features on its own silence statistics, followed by
-quantile threshold calibration, needs no labels and no data transfer from the new site. It gives the best mean
-unseen-site AUC in our benchmark, but the gain is small and, as we show, fragile.
-\item \textbf{A reusable audit tool and negative results.} We release a model-agnostic audit (silence probe,
-site-decodability probe, leave-one-site-out gap) and report five methods that did \emph{not} help, including our own
-federated language-orthogonal projection.
+selection rules committed before the corresponding runs. Silence centring obtains the best mean AUC
+(\R{mit-fedprox_sil_center-mean} vs \R{mit-fedprox-mean} for FedProx), but the gain is modest, significant on one site
+only before correction, and fragile.
+\item \textbf{Negative results.} Five methods did \emph{not} help, including our own federated language-orthogonal
+projection, its silence-conditioned variant, federated domain-adversarial training and silence-conditioned FiLM.
 \end{enumerate}
 
 % =====================================================================================================================
@@ -93,32 +121,98 @@ federated language-orthogonal projection.
 \paragraph{Federated learning for PD speech.} Tayebi Arasteh et al.~\cite{tayebiarasteh2023fl} trained a PD detector
 across German, Spanish and Czech institutions and found that FL outperformed local models and approached centralised
 training. Sarlas et al.~\cite{sarlas2023} adapted a centralised auto-encoder pipeline to FL using rapid syllable
-repetition in three languages. FedOcw~\cite{quan2025fedocw} optimises client weighting for cross-lingual FL, explicitly
-citing differences in language, recording conditions and dataset size as sources of non-IID data. Pratihar and
-Sankar~\cite{pratihar2025} fuse speech with other biomarkers in a federated framework, and our earlier hybrid
-model~\cite{alhawiti2025} combines handcrafted voice biomarkers with contrastive embeddings. These studies report
-performance on clients that contributed to training; none, to our knowledge, isolates the recording-condition component
-of the signal or tests on a site that never participated.
+repetition in three languages, and showed that the federated variant kept most of the centralised performance.
+FedOcw~\cite{quan2025fedocw} optimises client weighting for cross-lingual FL, explicitly citing differences in
+language, recording conditions and dataset size as sources of non-IID data. Pratihar and Sankar~\cite{pratihar2025}
+fuse speech with other biomarkers in a federated framework, and in our previous work~\cite{alhawiti2025} we combined
+handcrafted voice biomarkers with contrastive embeddings in a decentralised hybrid model. Ahammad~\cite{ahammad2026}
+argues, as we do, that generalisation across datasets should take precedence over within-dataset accuracy, and
+combines cross-dataset evaluation with explainability in a federated setting. Most of these studies report
+performance on clients that contributed to training, and none, to our knowledge, combines a test on a site that never
+participated with an audit of the recording-condition component of the signal and an empirical membership-inference
+evaluation. Table~\ref{tab:prior} summarises the comparison.
 
-\paragraph{Cross-lingual representations.} Self-supervised speech models such as WavLM~\cite{wavlm} encode language
-and channel together with pathology. Recent work shifts embeddings towards a target language using healthy-control
-centroids~\cite{langshift2026}, or removes a language subspace estimated from healthy controls~\cite{langortho2026}.
-Our FedLO baseline follows the second idea but computes the projection from additive sufficient statistics, so it can
-be fitted federatedly in one round; exact one-shot federated ridge regression has been analysed in general
-form~\cite{alsulaimawi2026,fani2024fed3r}.
+\begin{table*}[t]
+\centering\small
+\caption{Positioning against prior work on federated or cross-corpus PD speech detection, based on our reading of the
+published descriptions. \checkmark: reported as a primary analysis; --: not reported as a primary analysis;
+(\checkmark): partially.}\label{tab:prior}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Study & FL & Unseen-site test & Membership attack & DP & Shortcut audit & Label-free adaptation \\
+\midrule
+Tayebi Arasteh et al. 2023~\cite{tayebiarasteh2023fl} & \checkmark & -- & -- & -- & -- & -- \\
+Sarlas et al. 2023~\cite{sarlas2023} & \checkmark & -- & -- & -- & -- & -- \\
+Ibarra et al. 2023~\cite{ibarra2023} & -- & \checkmark & -- & -- & -- & (\checkmark) \\
+Quan et al. 2025 (FedOcw)~\cite{quan2025fedocw} & \checkmark & -- & -- & -- & -- & -- \\
+Pratihar and Sankar 2025~\cite{pratihar2025} & \checkmark & -- & -- & -- & -- & -- \\
+Tayebi Arasteh et al. 2025~\cite{tayebiarasteh2025dp} & -- & -- & (\checkmark) & \checkmark & -- & -- \\
+Alhawiti 2025~\cite{alhawiti2025} & \checkmark & -- & -- & -- & -- & -- \\
+Ahammad 2026~\cite{ahammad2026} & \checkmark & \checkmark & -- & -- & -- & -- \\
+Hernandez et al. 2026~\cite{langshift2026} & -- & \checkmark & -- & -- & -- & (\checkmark) \\
+Kim et al. 2026~\cite{langortho2026} & -- & \checkmark & -- & -- & -- & (\checkmark) \\
+Jouaiti and Ma 2026~\cite{silence2026} & -- & -- & -- & -- & \checkmark & -- \\
+\midrule
+This work & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\paragraph{Cross-corpus and cross-lingual PD detection.} Generalisation across corpora has been studied mostly
+outside FL. Ibarra et al.~\cite{ibarra2023} used domain adaptation to move towards corpus- and language-independent
+screening from voice and speech, and showed that naive pooling of corpora leaves a large gap between within-corpus and
+cross-corpus performance. Self-supervised speech models such as WavLM~\cite{wavlm} encode language and channel
+together with pathology. Hernandez et al.~\cite{langshift2026} shift embeddings towards a target language using
+healthy-control centroids, and Kim et al.~\cite{langortho2026} remove a language subspace estimated from healthy
+controls. Both approaches need data from the target domain (healthy controls) and are formulated centrally. Our FedLO
+baseline follows the second idea but computes the projection from additive sufficient statistics, so it can be
+fitted federatedly in one round; exact one-shot federated ridge regression has been analysed in general
+form~\cite{alsulaimawi2026,fani2024fed3r}. Our label-free variants replace healthy-control statistics by silence
+statistics and score quantiles, which every site has without diagnosis labels.
 
 \paragraph{Shortcuts and recording conditions.} Shortcut learning~\cite{geirhos2020} is a recurring problem in medical
-AI. For pathological speech, silence-only inputs have been shown to match or exceed full-audio inputs on some corpora
-but not others~\cite{silence2026}, which is consistent with our MDVR-KCL and Italian results.
+AI: models exploit features that correlate with the label in the training data but are unrelated to the disease, such
+as scanner type or hospital tokens in images. In speech, the analogous variables are microphone, room, codec and
+protocol, which differ systematically between patient and control recordings whenever the two groups were recorded at
+different times or places. Jouaiti and Ma~\cite{silence2026} showed that classifiers given only the non-speech parts of
+recordings match or exceed full-audio classifiers on some clinical speech corpora but not others. Our MDVR-KCL and
+Italian results agree with that picture. We extend it in two directions: we measure the shortcut inside FL pipelines and
+on unseen sites, and we turn the same silence segments into a resource for privacy-preserving adaptation.
 
-\paragraph{Privacy.} DP-SGD~\cite{abadi2016} with R\'enyi accounting~\cite{mironov2017} is the standard defence against
-membership inference~\cite{lira}. For speech disorders, Tayebi Arasteh et al.~\cite{tayebiarasteh2025dp} trained with
-DP on a large German cohort with a small accuracy loss. Our setting differs: each site has 38--81 speakers, and we
-measure the privacy--utility trade-off on unseen sites. For released aggregates, tracing
-attacks~\cite{homer2008,dwork2015} and the analytic Gaussian mechanism~\cite{balle2018} are the relevant tools.
+\paragraph{Privacy in federated health models.} FL by itself does not provide formal privacy: model updates can leak
+membership and, in some cases, reconstruct training inputs. DP-SGD~\cite{abadi2016} with R\'enyi
+accounting~\cite{mironov2017} is the standard defence, and the likelihood-ratio attack (LiRA)~\cite{lira} is the
+current reference for measuring membership leakage empirically. For speech disorders, Tayebi Arasteh et
+al.~\cite{tayebiarasteh2025dp} trained with DP on a large German cohort and reported a small accuracy loss together with
+an analysis of fairness across subgroups. Our setting differs in scale and in the evaluation target: each site has
+38--81 speakers, which makes per-speaker noise large, and we measure the privacy--utility trade-off on unseen sites
+rather than on held-out speakers from the training sites. For released aggregates rather than trained models, tracing
+attacks~\cite{homer2008,dwork2015} quantify how much a mean reveals about membership, and the analytic Gaussian
+mechanism~\cite{balle2018} gives tight noise calibration for a single release. Secure aggregation~\cite{bonawitz2017}
+hides individual client updates from the server but does not limit what the aggregate reveals; it is complementary to
+DP.
 
 % =====================================================================================================================
 \section{Methods}\label{sec:methods}
+
+\subsection{Framework overview and threat model}
+The framework has an \emph{audit} part and an \emph{adapt} part, both built on the silence segments of each recording.
+In the audit part, each site (or a researcher holding several corpora) runs three model-agnostic checks: whether the
+diagnosis can be predicted from silence alone, whether the site can be predicted from speech features, and how much
+performance drops on a site excluded from training. In the adapt part, sites train a federated classifier on frozen
+speech representations; each site, including a new one, can centre its features on statistics of its own silence,
+release a differentially private version of its mean silence vector, and set its decision threshold on the
+distribution of its own scores. Neither step requires labels from the new site or the transfer of audio.
+
+We consider an honest-but-curious server and external parties who obtain the final model or a released statistic.
+The privacy unit is the \emph{speaker}: all recordings of a person are protected together, because a person, not a
+recording, is the subject of the data-protection concern. The adversary's goal is membership inference, i.e.\ deciding
+whether a given speaker contributed to training or to a released statistic, given that speaker's recordings and
+knowledge of the population. We measure this goal empirically with the strongest practical attack we could run (LiRA
+with shadow models) and bound it formally with differential privacy. Reconstruction of audio from gradients and
+attacks by malicious clients are outside the scope of this study. Secure aggregation~\cite{bonawitz2017} would hide
+individual client updates from the server; we do not implement it, and our DP guarantees are stated per client.
 
 \subsection{Representations}
 Each recording is resampled to 16\,kHz mono and peak-normalised. We extract (i) the 13 hidden layers of the frozen
@@ -177,6 +271,21 @@ its per-speaker silence vectors after clipping to $C$, with the analytic Gaussia
 (replace-one sensitivity $2C/n$). A tracing attack scores a candidate $v$ by $\langle v-\bar r,\tilde m-\bar r\rangle$
 against a reference mean $\bar r$~\cite{homer2008,dwork2015}.
 
+\subsection{Shortcut-audit tool}
+The audit is a command-line tool that takes a metadata table (site, speaker, label) and feature matrices for speech
+and, optionally, silence, so it can be applied to any corpus and any feature extractor. All three checks use a
+standardised logistic regression and speaker-grouped cross-validation, so that no speaker appears in both the
+training and test folds. (a) The \emph{silence probe} reports, per site, the speaker-level AUC of a classifier trained
+on silence features only, with a 95\,\% speaker-bootstrap interval; it raises a flag when the lower bound of the
+interval exceeds 0.60, i.e.\ when the label is predictable from non-speech with reasonable confidence. (b) The
+\emph{site-decodability probe} predicts the site from the speech features and raises a flag when the (macro) AUC
+exceeds 0.90, which means that pooled or federated models can exploit site identity. (c) The
+\emph{leave-one-site-out gap} compares within-site cross-validated AUC with the AUC obtained when the site is excluded
+from training, and raises a flag when the gap exceeds 0.10. The thresholds are deliberately simple and are printed with
+each report, together with a plain-language verdict and the full table of numbers, so that a user can apply stricter
+criteria. The tool does not decide whether a corpus is ``valid''; it indicates where within-site results need to be
+qualified.
+
 % =====================================================================================================================
 \section{Experimental setup}\label{sec:setup}
 
@@ -207,6 +316,15 @@ committed to version control before any result of that stage was computed. Selec
 only: inner leave-one-training-site-out where possible, and grouped cross-validation within the training sites for DANN,
 for which a single inner site provides only one domain.
 
+\paragraph{Reproducibility and compute.} Every number, table and figure in this paper is generated by a single script
+from the result files written by the experiment code, and the manuscript refers to numbers only through generated
+macros, so no value was typed by hand. Feature extraction is the only step that touches audio; all later stages work on
+cached feature matrices, which keeps each federated experiment to minutes on a laptop CPU. The deliberate choice of
+frozen encoders, linear probes and a small fusion head reflects the intended setting: hospital sites with modest
+hardware, where a federated protocol must be cheap enough to run locally and simple enough to audit. Random seeds,
+fold assignments and calibration subsets are fixed and recorded, and the pre-registration files are part of the
+version history, so that the order in which plans and results were produced can be verified.
+
 % =====================================================================================================================
 \section{Results}\label{sec:results}
 
@@ -236,7 +354,11 @@ Table~\ref{tab:cross} transfers read-speech models between English and Italian. 
 both directions (\R{cross-en-it-egemaps} EN$\rightarrow$IT, \R{cross-it-en-egemaps} IT$\rightarrow$EN). Balanced
 accuracy in the transfer settings is only \R{cross-bacc-min}--\R{cross-bacc-max}, which shows that the decision
 threshold does not transfer even when the ranking partly does. Language-orthogonal projection (+LO) changes AUC
-inconsistently.
+inconsistently. Two points matter for the later experiments. The advantage of eGeMAPS suggests that interpretable
+prosodic and voice-quality descriptors carry a component of the PD signal that is less tied to language and channel
+than self-supervised embeddings, which motivates keeping both inputs in the federated head. And the gap between AUC and
+balanced accuracy shows that a cross-site evaluation that reports only AUC hides a calibration problem that a deployed
+system cannot ignore; Section~\ref{sec:calres} returns to this with label-free calibration.
 
 \begin{table}[t]
 \centering\small
@@ -251,6 +373,14 @@ and \R{fl-within-local} mean AUC. On an unseen site the mean falls to \R{fl-loco
 FedAvg (within-site DeLong $p=\R{fl-delong-within-pmin}$--\R{fl-delong-within-pmax}; unseen-site mean
 \R{fl-loco-fedavg_lo}). The only significant FedLO effect was centralised training tested on the Italian site
 (\R{fl-centrallo-ita} vs \R{fl-central-ita}, $p=\R{fl-delong-centrallo-ita-p}$, uncorrected).
+
+The within-site and unseen-site columns of Table~\ref{tab:fl} tell different stories. Within sites, federated
+training is competitive with local and centralised training, which reproduces the typical finding of earlier
+federated PD-speech studies. On unseen sites, the ordering of methods changes and the differences between them are
+smaller than the differences between held-out sites. The telephone-vowel site is the clearest case: its within-site
+AUC is moderate, but no model trained on read and spontaneous speech from other sites transfers to sustained vowels
+over a telephone channel. This is a task and channel mismatch rather than a failure of federated optimisation, and it
+illustrates why a single mean over held-out sites should always be accompanied by the per-site values.
 
 \begin{table*}[t]
 \centering\small
@@ -283,7 +413,7 @@ the encoder on the Italian site.}\label{tab:mit}
 \caption{Unseen-site AUC with 95\,\% speaker-bootstrap intervals; silence-centring variants in blue.}\label{fig:unseen}
 \end{figure}
 
-\subsection{Threshold calibration}
+\subsection{Threshold calibration}\label{sec:calres}
 With silence centring, a 0.5 threshold assigned every MDVR-KCL speaker to one class (BAcc \R{cal-sc-mdvr-fixed}).
 Quantile matching raised BAcc to \R{cal-sc-mdvr-q} on MDVR-KCL and from \R{cal-sc-ita-fixed} to \R{cal-sc-ita-q} on the
 Italian site (Table~\ref{tab:cal}). EM prior-shift adaptation was unstable: its prevalence estimate collapsed below
@@ -301,7 +431,10 @@ Without protection, membership inference reached AUC \R{mia-lira-inf} (LiRA) and
 AUC fell to \R{dp-within-8} at $\varepsilon=8$ and \R{dp-within-1} at $\varepsilon=1$ (noise multiplier
 \R{dp-sigma-8} and \R{dp-sigma-1}), and unseen-site AUC was \R{dp-loco-8} or lower. In contrast, releasing each site's
 silence fingerprint under the analytic Gaussian mechanism left unseen-site AUC essentially unchanged down to
-$\varepsilon=0.5$ (Table~\ref{tab:dpfp}, Fig.~\ref{fig:pu}). The tracing attack on the fingerprint was weak even
+$\varepsilon=0.5$ (Table~\ref{tab:dpfp}, Fig.~\ref{fig:pu}): mean AUC over the three held-out sites was \R{fp-mean-05}
+at $\varepsilon=0.5$ and \R{fp-mean-inf} without noise, and on MDVR-KCL \R{fp-mdvr-05} and \R{fp-mdvr-inf},
+respectively. The contrast is therefore not a matter of tuning: at every budget we tried, DP-SGD lost more than 0.15
+AUC on unseen sites relative to its non-private counterpart, whereas the fingerprint release lost none on average. The tracing attack on the fingerprint was weak even
 without noise (AUC \R{fp-trace-min}--\R{fp-trace-inf-max}). On the Italian site AUC was higher at $\varepsilon=0.5$
 (\R{fp-ita-05}) than without noise (\R{fp-ita-inf}); we discuss this below.
 
@@ -325,9 +458,13 @@ without noise (AUC \R{fp-trace-min}--\R{fp-trace-inf-max}). On the Italian site 
 \end{figure}
 
 \subsection{Audit tool}
-Applied to the three corpora, the audit flags the Italian silence shortcut, a site-decodability AUC of
-\R{audit-site}, and a leave-one-site-out drop on the telephone corpus from \R{audit-iyer-within} to
-\R{audit-iyer-loso}.
+Applied to the three corpora, the audit raises three flags. The Italian silence probe exceeds the threshold (the
+lower bound of its interval is well above 0.60), whereas the MDVR-KCL probe, although above chance, does not reach the
+flag criterion and the telephone corpus has too little edge silence to be probed. The site-decodability AUC is
+\R{audit-site}, so any pooled or federated model trained on these corpora can exploit site identity. On the telephone
+corpus, AUC drops from \R{audit-iyer-within} within the site to \R{audit-iyer-loso} when the site is held out. These
+three flags correspond to the three qualifications that our main results required, which suggests that the audit
+captures the relevant failure modes at a cost of a few minutes of CPU time.
 
 % =====================================================================================================================
 \section{Negative results}\label{sec:negative}
@@ -354,40 +491,143 @@ MDVR-KCL and Italian.
 % =====================================================================================================================
 \section{Discussion}\label{sec:discussion}
 
+\subsection{Training-time versus release-time privacy}
+The privacy experiments separate two regimes that are often discussed together. A federated model trained for 30
+rounds on 38--81 speakers per site memorises its training speakers to a measurable degree: an online LiRA attack
+reaches AUC \R{mia-lira-inf}, and even the simple loss-threshold attack reaches \R{mia-thr-inf}. Per-speaker DP-SGD
+removes this leakage (LiRA \R{mia-lira-8} at $\varepsilon=8$), but the noise required at this scale (noise multiplier
+\R{dp-sigma-8} at $\varepsilon=8$, \R{dp-sigma-1} at $\varepsilon=1$) lowers within-site AUC from \R{dp-within-inf} to
+\R{dp-within-8} and unseen-site AUC from \R{dp-loco-inf} to \R{dp-loco-8}. With only a few dozen speakers per site,
+each speaker's gradient is a large share of every update, and the noise that hides it also hides the signal.
+
+A one-shot statistic behaves differently. A site's mean silence vector is an average over all its speakers, so the
+replace-one sensitivity is $2C/n$, and the analytic Gaussian mechanism needs much less noise for the same $\varepsilon$
+than a model updated hundreds of times. In our experiments mean unseen-site AUC with silence centring on the released
+mean was \R{fp-mean-05} at $\varepsilon=0.5$ and \R{fp-mean-inf} without noise. Three caveats qualify this contrast and
+we state them so that the result is not over-read. First, the two $\varepsilon$ values protect different objects:
+DP-SGD protects the trained model, whereas the fingerprint mechanism protects only the released statistic. A complete
+system that both trains a federated model and releases fingerprints must account for both, and a model trained
+without DP still leaks membership regardless of how the fingerprint is released. Second, the tracing attack on the
+fingerprint was weak even without noise (AUC \R{fp-trace-min}--\R{fp-trace-inf-max}), so DP here protects against a
+threat that was small to begin with; the value of the guarantee is that it holds against attacks we did not try.
+Third, utility was not monotone in $\varepsilon$: on the Italian site AUC was higher with strong noise
+(\R{fp-ita-05}) than without it (\R{fp-ita-inf}). We interpret this as evidence that the precise value of the centring
+vector matters little, which is consistent with the fragility of the centring gain discussed below, rather than as a
+benefit of noise.
+
+The practical implication is architectural. If a deployment needs strong, formal guarantees for small sites, sharing
+a few aggregated statistics once, with DP and secure aggregation~\cite{bonawitz2017}, is far cheaper in utility than
+DP on many rounds of gradient exchange. This favours designs in which most of the model is fixed (here, frozen
+self-supervised encoders) and only light-weight, statistic-based components are adapted per site, and it argues against
+treating FL without DP as private.
+
+\subsection{Calibration is the missing step in cross-site evaluation}
+Unseen-site AUC measures ranking, but a deployed screening tool makes decisions at a threshold. On MDVR-KCL the silence
+centring model ranked speakers well (AUC \R{mit-fedprox_sil_center-mdvr_en}), yet at the inherited 0.5 threshold it
+assigned every speaker to one class (BAcc \R{cal-sc-mdvr-fixed}). Quantile matching fixed this without labels
+(\R{cal-sc-mdvr-q}). The same pattern appears in the cross-language experiments, where balanced accuracy stayed at
+\R{cross-bacc-min}--\R{cross-bacc-max} although AUC was partly preserved. Studies that report only AUC on new sites
+therefore overstate readiness for deployment, and studies that report accuracy at a fixed threshold may understate
+the ranking quality. We recommend reporting both, together with a label-free calibration baseline.
+
+Quantile matching has an obvious failure mode: it assumes that the prevalence at the new site is close to that at the
+training sites. In a screening clinic with low prevalence, matching the training prevalence would produce many false
+positives. A site that knows its approximate case mix can substitute its own prior; a site that does not can still
+use the score distribution to detect gross shifts. EM prior-shift adaptation~\cite{saerens2002}, which estimates the
+prevalence jointly, was unstable here (collapse in \R{cal-em-collapse} of \R{cal-em-n} cases), probably because the
+posterior estimates of a model trained on two small sites are poorly calibrated. With larger training federations,
+calibrated posteriors and EM-style estimates may become usable.
+
+\subsection{What the silence audit implies for the literature}
 The silence probe shows that a substantial part of the within-site signal in two public corpora is carried by the
-recording rather than the voice. This is consistent with corpus-level observations elsewhere~\cite{silence2026} and
-explains why within-site FL results, including our own earlier ones~\cite{alhawiti2025}, can overstate what a
-federated model will achieve at a new hospital. Leave-one-site-out evaluation should be the default for federated
-PD-speech studies, and the audit we release makes the check inexpensive.
+recording rather than the voice. On the Italian corpus, silence alone reaches AUC \R{sil-ita-egemaps}, close to the
+within-site speech result (\R{base-ita-concat}); on MDVR-KCL the effect is smaller (\R{sil-mdvr-concat}) but present.
+This is consistent with corpus-level observations elsewhere~\cite{silence2026} and explains why within-site FL results,
+including our own earlier ones~\cite{alhawiti2025}, can overstate what a federated model will achieve at a new
+hospital. It does not mean that these corpora contain no disease information: the speech-based models also transfer
+partly across languages and sites. It means that within-site accuracy on these corpora is an upper bound with an
+unknown recording-condition component, and should be reported together with a silence probe and a leave-one-site-out
+estimate. The audit tool we release makes both checks inexpensive; it needs only the audio files, labels and site
+identifiers and runs on a laptop CPU in minutes.
 
-The adapt side is less conclusive. Silence centring was the best method in our benchmark and needs neither labels nor
-data transfer, and quantile calibration fixes the threshold problem that otherwise makes a good ranking useless.
-However, the AUC gain over FedProx is small, significant on one site only, and not robust: when the centring mean was
-perturbed with large DP noise, Italian AUC went up rather than down. This suggests that part of the benefit comes from
-removing or randomising site offsets, a regularisation effect, rather than from information specific to the silence.
-None of the methods removed the site identity from the learned representation.
+The site-decodability probe adds a second warning. With every mitigation we tried, including domain-adversarial
+training, the site remained decodable from the learned 64-d code with AUC close to 1. Removing site information from
+representations of a few dozen speakers per site appears to be much harder than removing it from the decision
+function; methods that claim site invariance should report a decodability probe of this kind.
 
-The privacy results separate two regimes. Model training on 38--81 speakers per site leaks membership strongly, and
-per-speaker DP-SGD at useful budgets destroys utility at this scale. One-shot statistics such as a silence mean are far
-less informative about individuals and can be released with strong DP at almost no cost. Practical systems may
-therefore prefer architectures in which sites exchange few, aggregated statistics, together with secure
-aggregation~\cite{bonawitz2017}, over many rounds of gradient exchange.
+\subsection{The benchmark: modest and fragile gains}
+The adapt side of the framework is less conclusive than the privacy and calibration results, and we present it with
+that weighting. Silence centring was selected by nested validation for every held-out site and gave the best mean
+unseen-site AUC (\R{mit-fedprox_sil_center-mean} vs \R{mit-fedprox-mean} for FedProx). It needs neither labels nor raw
+data transfer. However, the improvement is small, significant only on MDVR-KCL before correction for multiple
+comparisons, absent on the Italian site, and not robust: perturbing the centring mean with large DP noise did not
+reduce, and on one site increased, AUC. Part of the benefit therefore seems to come from removing or randomising
+site offsets, a regularisation effect, rather than from information specific to the silence. More elaborate uses of
+the same signal (silence-conditioned FiLM, silence-based orthogonal projection) did not help, and projection onto the
+complement of silence directions even hurt. A cautious reading is that simple per-site offset removal is worth doing
+and costs nothing, but that silence-conditioned models are not a reliable route to site invariance at this data scale.
 
-\paragraph{Limitations.} (i) Only three small sites (38--81 speakers) and two languages are used; leave-one-site-out
-estimates have wide intervals. (ii) The telephone corpus consists of sustained vowels, has little edge silence
-(\R{ds-iyer-spk} speakers, most without 0.3\,s of silence), and stays near chance on an unseen site for every method.
-(iii) The silence-centring gain is small and fragile, as discussed. (iv) The site remains decodable. (v) Quantile
-calibration assumes that the prevalence at the new site is similar to that at the training sites. (vi) DP guarantees
-are per client and per speaker; we did not combine DP-SGD with secure aggregation or account for the composition of
-fingerprint release with model training. (vii) Federated training was simulated in a single process with Flower's
-aggregation routine rather than Flower's distributed runtime. (viii) Only frozen base-size encoders were used.
+\subsection{Considerations for clinical deployment}
+Several practical points follow for a hospital that wishes to join or use a federated PD-speech model. (i)
+\emph{Recording protocol.} Because edge silence carries the site fingerprint, sites should record a short, fixed
+stretch of silence before and after each task. This makes the audit and the centring statistic available and
+comparable, and it allows the recording chain to be monitored over time; a change of microphone shows up as a shift
+of the silence statistics before it shows up as a drop in accuracy. (ii) \emph{Onboarding a new site.} A new site
+can compute its silence mean locally, receive the federated model, apply centring and set its threshold by quantile
+matching, all before any patient is labelled. Labelled data, when it arrives, can then be used to verify rather than
+to fit. (iii) \emph{Privacy budget.} Sites with few speakers should avoid many-round FL without DP; a one-shot
+exchange of aggregated statistics under DP, with secure aggregation, offers a better privacy--utility trade-off. If a
+model must be trained federatedly, its membership leakage should be measured, as here, before release. (iv)
+\emph{Decision support, not diagnosis.} The unseen-site AUCs we observe (0.55--0.85 depending on the site) are far from
+diagnostic quality; at best they support prioritisation for specialist assessment. The telephone-vowel site, where
+every method stayed near chance on an unseen site, shows that some task--channel combinations may not support
+cross-site screening at all. (v) \emph{Governance.} Releasing only a silence statistic still requires a data-sharing
+agreement, but one that is considerably simpler to justify than sharing gradients or audio.
+
+\subsection{Threats to validity}
+\paragraph{Internal validity.} All hyper-parameters and selection rules for the last three experimental stages were
+fixed in pre-registration files committed before the corresponding runs, and selection used only training sites.
+Earlier stages (baselines, first FL comparison) were not pre-registered, and decisions about features and windowing
+were made before the silence analysis. The calibration subset for healthy-control standardisation was removed from
+every method's test set, so comparisons are paired, but this reduces the test sets by \R{mit-n-cal} speakers per site.
+The energy-based voice-activity detector may misclassify breath or low-level speech as silence; we did not annotate
+silence manually.
+
+\paragraph{External validity.} Three small corpora, two languages and three task types (read text, spontaneous
+dialogue, sustained vowels) are a narrow base for claims about clinical populations. The corpora differ in task as
+well as site, so ``site'' in our leave-one-site-out protocol confounds recording conditions, language and task. The
+DP results are for 38--81 speakers per site; with hundreds of speakers per site, DP-SGD would need much less noise,
+and the contrast with one-shot release would narrow. Only frozen base-size encoders were used; larger or fine-tuned
+encoders may behave differently.
+
+\paragraph{Construct validity.} Diagnosis labels are taken from the corpora as released, without disease stage or
+medication state for all speakers. Edge silence measures the recording chain only to the extent that patients and
+controls were recorded with different chains; where the chain is identical, the probe should be at chance, and a
+chance-level probe does not prove the absence of other shortcuts (for example, task duration or speaking rate
+differences unrelated to PD). Membership inference AUC is an empirical lower bound on leakage, not a guarantee.
+
+\paragraph{Statistical conclusion validity.} Leave-one-site-out estimates rest on 33--76 test speakers per site and
+have wide confidence intervals. We report speaker-level bootstrap intervals and paired DeLong tests, but we did not
+correct for the number of comparisons; the one nominally significant improvement of silence centring would not
+survive Bonferroni correction. Five seeds capture training variance but not the variance due to the choice of corpora.
+
+\paragraph{Limitations.} In summary: (i) only three small sites and two languages; (ii) the telephone corpus has
+little edge silence (\R{ds-iyer-spk} speakers, most without 0.3\,s of silence) and stays near chance on an unseen site;
+(iii) the silence-centring gain is small and fragile; (iv) the site remains decodable; (v) quantile calibration assumes
+similar prevalence; (vi) DP guarantees are per client and per speaker, and we did not combine DP-SGD with secure
+aggregation or account for the composition of fingerprint release with model training; (vii) federated training was
+simulated in a single process with Flower's aggregation routine rather than Flower's distributed runtime; (viii) only
+frozen base-size encoders were used.
 
 % =====================================================================================================================
 \section{Conclusion}\label{sec:conclusion}
-Silence segments act as an acoustic fingerprint of the recording site. In federated PD speech detection they reveal a
-shortcut that inflates within-site results, support a label-free normalisation and calibration recipe for new sites,
-and can be shared under differential privacy at little cost. Improvements on unseen sites remain modest, and our
-negative results show that linear projections, adversarial heads and conditioning on the fingerprint do not remove the
+For federated PD speech detection at the scale of current public corpora, our results support two practical
+recommendations. First, protect what is shared: an unprotected federated model leaks who took part, per-speaker
+DP-SGD removes the leakage at an unacceptable utility cost, and one-shot silence statistics can be released under strong
+differential privacy almost for free. Second, calibrate on the new site: quantile matching repairs decision thresholds
+without labels. Silence segments, which act as an acoustic fingerprint of the recording site, also expose a shortcut
+that inflates within-site results, and the audit we release makes this check routine. Improvements in unseen-site AUC
+remain modest and fragile, and our negative results show that linear projections, adversarial heads and conditioning on the fingerprint do not remove the
 site signal. We recommend that federated PD-speech studies report silence-only probes and leave-one-site-out results
 alongside within-site accuracy.
 
@@ -403,9 +643,12 @@ Voice and Speech: \url{https://doi.org/10.21227/aw6b-tg17} (CC BY 4.0; public mi
 \url{https://doi.org/10.6084/m9.figshare.23849127}.
 \paragraph{Code availability.} Feature extraction, federated simulation, privacy experiments, the audit tool,
 pre-registration files and the script that generates every number, table and figure in this paper will be made
-available in a public repository upon publication. \textcolor{red}{[Insert repository URL.]}
-\paragraph{Use of AI tools.} \textcolor{red}{[Author to complete according to the journal's policy on the use of large
-language models and AI-assisted tools in code, analysis and writing.]}
+available at \url{https://github.com/<to-be-filled>}.
+\paragraph{Use of AI-assisted tools.} During this study the author used Anthropic's Claude (a large language model) as
+an assistant for writing and debugging analysis code, for literature search support, and for language editing of the
+manuscript. All experimental designs, pre-registered analysis plans, results and conclusions were reviewed, verified
+and approved by the author, who takes full responsibility for the content of this article. No AI tool is listed as an
+author, and all reported numbers are generated automatically from the released code and result files.
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}

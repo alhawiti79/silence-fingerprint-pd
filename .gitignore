@@ -1,6 +1,35 @@
+# environments and caches
 .venv/
+__pycache__/
+*.pyc
+models/
+
+# raw audio and downloads (never commit audio)
 data/
 downloads/
-models/
-features/*.npz
-__pycache__/
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.zip
+
+# feature caches (regenerate with src/extract_features.py and src/confound_silence.py)
+features/
+
+# credentials and local settings
+.env
+.env.*
+*.key
+*.pem
+.huggingface/
+.claude/settings.local.json
+
+# LaTeX build products
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.log
+manuscript/*.out
+manuscript/*.synctex.gz
+manuscript/*.fls
+manuscript/*.fdb_latexmk

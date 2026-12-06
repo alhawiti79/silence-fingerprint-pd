@@ -4,7 +4,7 @@
    `.venv\Scripts\python manuscript\make_numbers.py`
 2. Static checks (undefined numbers, missing citations, VERIFY entries, word count):
    `.venv\Scripts\python manuscript\check_manuscript.py`
-3. Compile (needs a TeX distribution, e.g. MiKTeX or TeX Live; none is installed on the build machine):
+3. Compile (MiKTeX or TeX Live):
    `pdflatex main && bibtex main && pdflatex main && pdflatex main` from this folder.
 
 All numbers in `main.tex` come from `generated/numbers.tex` via `\R{key}`; an undefined key prints `??key??` in bold.

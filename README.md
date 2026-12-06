@@ -1,51 +1,83 @@
-# pd-fedlo — Language-invariant, privacy-preserving FL for cross-lingual PD detection from speech
+# Near-free privacy and label-free calibration for cross-site federated Parkinson's speech detection
 
-Local experiment workspace. Raw audio, downloads, model caches and feature arrays are **not** tracked (see `.gitignore`).
+Code for the paper *"Near-Free Privacy and Label-Free Calibration for Cross-Site Federated Parkinson's Speech
+Detection: A Silence-Fingerprint Audit-and-Adapt Framework"* (K. M. Alhawiti, under review).
 
-## Layout
-- `data/` — raw datasets (untracked)
-  - `mdvr_kcl/` — MDVR-KCL, English (UK), Zenodo 2867216, CC BY 4.0
-  - `iyer_figshare/` — Iyer et al. 2023, figshare 23849127, sustained /a/ over the phone, CC BY 4.0
-  - `italian_pvs/` — Italian Parkinson's Voice and Speech (Dimauro et al. 2017), from the HF mirror
-    birgermoell/Italian_Parkinsons_Voice_and_Speech, CC BY 4.0. 15 YHC / 22 EHC / 28 PD; YHC is excluded from experiments.
-    Some PD folder names repeat across sub-folders; CV groups by name (`group_id`) to be safe.
-- `downloads/rmit/` — RMIT "Screening PD using sustained phonemes" (figshare 12618755, CC BY-NC-ND 4.0).
-  80 subjects (IDs 201–281). **No PD/HC labels are included**, so it is unusable until the labels come from the authors.
-- `src/pd_datasets.py` — dataset indexers (dataset, language, speaker_id, label, task, file)
-- `src/extract_features.py` — 16 kHz mono; WavLM-base-plus 13-layer mean-pooled (13×768), eGeMAPSv02 functionals (88),
-  VoxLingua107 ECAPA language-ID embedding (256) + predicted language; 10 s windows averaged (duration-weighted).
-  Outputs `features/<ds>_meta.parquet` + `features/<ds>_feats.npz`.
-- `src/baselines.py` — speaker-independent StratifiedGroupKFold(5) × 5 seeds, logistic regression (C tuned by inner grouped CV),
-  speaker-level AUC / F1 / balanced accuracy with 95% speaker-bootstrap CIs → `results/baselines.csv`.
+It contains feature extraction, the federated simulation (FedAvg, FedProx, FedLO, mitigations), per-speaker DP-SGD,
+membership-inference attacks, differentially private release of silence fingerprints, label-free threshold
+calibration, a reusable shortcut-audit tool, the pre-registration files, and the script that generates every number,
+table and figure in the manuscript. **No audio and no feature caches are included**; download the corpora from the
+links below.
+
+## Setup (Python 3.11, CPU is sufficient)
+```
+py -3.11 -m venv .venv
+.venv\Scripts\pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+```
+(Linux/macOS: `python3.11 -m venv .venv && .venv/bin/pip install ...`.)
+
+## Data (all public, no registration needed)
+Place each corpus under `data/` as shown.
+
+| Corpus | Folder | Public download | Licence |
+|---|---|---|---|
+| MDVR-KCL (English, smartphone; read text + dialogue) | `data/mdvr_kcl/` | https://doi.org/10.5281/zenodo.2867216 | CC BY 4.0 |
+| Italian Parkinson's Voice and Speech (read passages; young controls excluded) | `data/italian_pvs/` | mirror: https://huggingface.co/datasets/birgermoell/Italian_Parkinsons_Voice_and_Speech (original: https://doi.org/10.21227/aw6b-tg17) | CC BY 4.0 |
+| Iyer et al. 2023 (English, telephone, sustained /a/) | `data/iyer_figshare/` | https://doi.org/10.6084/m9.figshare.23849127 | CC BY 4.0 |
+
+Notes: some PD folder names in the Italian corpus repeat across sub-folders, so cross-validation groups same-name
+folders (`group_id`). The RMIT sustained-phoneme corpus (figshare 12618755) has no diagnosis labels and NeuroVoz needs
+an access request; neither is used.
+
+## Reproduce
+Run from the repository root (Windows paths shown).
+```
+$env:HF_HOME="$PWD\models\hf"
+# 1. features (WavLM-base-plus, eGeMAPSv02, VoxLingua107 language ID)
+.venv\Scripts\python src\extract_features.py --datasets mdvr_kcl iyer_figshare
+.venv\Scripts\python src\extract_features.py --datasets italian_pvs --tasks "^read" --suffix _read
+.venv\Scripts\python src\confound_silence.py --datasets mdvr_kcl italian_pvs_read iyer_figshare
+# 2. experiments (each writes results\*.csv)
+.venv\Scripts\python src\baselines.py          # within-site baselines            -> baselines table
+.venv\Scripts\python src\cross_dataset.py      # cross-language transfer           -> cross-language table
+.venv\Scripts\python src\fl_sim.py             # FL within / leave-one-site-out    -> FL table
+.venv\Scripts\python src\fedlo_silence.py      # FedLO-silence (negative result)
+.venv\Scripts\python src\dp_mia.py --part diag # per-speaker DP-SGD                -> DP table
+.venv\Scripts\python src\dp_mia.py --part mia  # membership inference (LiRA, loss)
+.venv\Scripts\python src\mitigation.py         # per-client standardisation, DANN  -> mitigation table
+.venv\Scripts\python src\scfilm.py             # SC-FiLM and label-free calibration
+.venv\Scripts\python src\dp_fingerprint.py     # DP release of silence fingerprints
+.venv\Scripts\python src\audit.py --project --out results\audit
+# 3. numbers, tables, figures for the manuscript
+.venv\Scripts\python manuscript\make_numbers.py
+.venv\Scripts\python manuscript\check_manuscript.py
+```
+The `results/` folder of this repository holds the result files used in the paper, so step 3 can be run without
+re-running the experiments. To build the PDF see `manuscript/README.md`.
 
 ## Shortcut audit tool (`src/audit.py`)
 Model-agnostic, speaker-independent audit for multi-site speech-based disease detection:
-1. **Silence-only probe** — logistic regression on leading/trailing non-speech features only (per site, grouped CV,
-   speaker-level AUC with bootstrap CI). Flag if the CI lower bound > 0.60: recording conditions differ between groups.
-2. **Site decodability** — multi-class LR predicting the site from speech features. Flag if macro AUC > 0.90.
-3. **Leave-one-site-out** — AUC on an unseen site vs within-site CV AUC. Flag if the gap > 0.10.
+1. **Silence-only probe**: logistic regression on leading/trailing non-speech only (per site, grouped CV,
+   speaker-level AUC with bootstrap CI). Flag if the CI lower bound > 0.60.
+2. **Site decodability**: logistic regression predicting the site from speech features. Flag if macro AUC > 0.90.
+3. **Leave-one-site-out gap**: AUC on an unseen site vs within-site CV AUC. Flag if the gap > 0.10.
 
 ```
-.venv\Scripts\python src\audit.py --project --out results\audit
 .venv\Scripts\python src\audit.py --meta my_meta.csv --feats my_feats.npz --out my_audit
 ```
-`my_meta.csv` needs columns `site, speaker_id, label`; `my_feats.npz` needs `speech` (n×d) and optionally `silence`
-(n×d', NaN rows when a recording has < 0.3 s of edge silence; `src/confound_silence.py` shows how to extract it).
+`my_meta.csv` needs columns `site, speaker_id, label` (1 = patient); `my_feats.npz` needs `speech` (n x d) and
+optionally `silence` (n x d', NaN rows when a recording has < 0.3 s of edge silence; see `src/confound_silence.py`).
 Outputs `<out>.csv` (all numbers) and `<out>.txt` (plain-language verdict).
 
 ## Pre-registrations
-`PREREGISTRATION_stage3.md`, `PREREGISTRATION_stage4.md`, `PREREGISTRATION_stage5.md` were committed before the
-corresponding runs (see git log).
+`PREREGISTRATION_stage3.md`, `PREREGISTRATION_stage4.md` and `PREREGISTRATION_stage5.md` were committed before the
+corresponding experiments were run; the commit history shows the order.
 
-## Not downloadable without login or request
-- Italian Parkinson's Voice and Speech on IEEE DataPort needs a login (the HF mirror above was used instead).
-- NeuroVoz (Castilian Spanish, Zenodo 10777657): restricted access, needs a request.
+## Layout
+- `src/` experiment code (`pd_datasets.py` indexers, `common.py` metrics/bootstrap/DeLong, one script per experiment)
+- `results/` result tables (CSV) and logs
+- `manuscript/` LaTeX source, generated numbers/tables/figures, bibliography
+- `refs/` bibliographic metadata used while writing
 
-## Run
-```
-py -3.11 -m venv .venv
-.venv\Scripts\pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-.venv\Scripts\pip install transformers soundfile librosa scikit-learn pandas pyarrow opensmile flwr opacus speechbrain
-$env:HF_HOME="$PWD\models\hf"; .venv\Scripts\python src\extract_features.py
-.venv\Scripts\python src\baselines.py
-```
+## Licence
+Code: MIT (see `LICENSE`). The corpora keep their own licences.

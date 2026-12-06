@@ -1,0 +1,18 @@
+# Python 3.11. Direct dependencies, pinned to the versions used for the paper.
+# CPU builds of torch/torchaudio:  pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+torchaudio==2.11.1
+transformers==5.26.0
+huggingface_hub==2.6.0
+speechbrain==1.1.2
+opensmile==2.6.0
+soundfile==0.14.0
+librosa==0.11.0
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.2
+pyarrow==26.0.1
+scikit-learn==1.9.1
+flwr==1.45.0
+opacus==1.6.0
+matplotlib==3.11.2

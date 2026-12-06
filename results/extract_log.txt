@@ -1,4 +1,4 @@
-﻿.\.venv\Scripts\python.exe : Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to 
+.\.venv\Scripts\python.exe : Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to 
 enable higher rate limits and faster downloads.
 At line:1 char:359
 + ... models\hf"; .\.venv\Scripts\python.exe src\extract_features.py --data ...

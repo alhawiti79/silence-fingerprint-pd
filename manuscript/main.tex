@@ -63,8 +63,9 @@ second obstacle raises a related one: when a model is deployed at a hospital tha
 shifted by that hospital's microphones, rooms and protocol, and a decision threshold learnt elsewhere may assign every
 patient to one class. A new site rarely has labeled recordings with which to recalibrate.
 
-In our previous work~\cite{alhawiti2025} we combined voice biomarkers and contrastive speech embeddings in a
-decentralized hybrid model and evaluated it on the sites used for training. The present study asks a different
+In our previous work~\cite{alhawiti2025} we combined voice biomarkers with contrastive speech embeddings in a
+decentralized hybrid architecture, without federated training, and evaluated it within the datasets used for
+training. Here we extend that line to federated, cross-site training with privacy and calibration, and ask a different
 question: \emph{what does a federated PD-speech model learn when the sites differ, and what can each site share,
 privately and without labels, to fix it?} Our answer rests on an inexpensive resource that every recording already
 contains: the short stretches of non-speech at its beginning and end. These segments carry the room, the microphone
@@ -120,8 +121,9 @@ training. Sarlas et al.~\cite{sarlas2023} adapted a centralized auto-encoder pip
 repetition in three languages, and showed that the federated variant kept most of the centralized performance.
 FedOcw~\cite{quan2025fedocw} optimizes client weighting for cross-lingual FL, explicitly citing differences in
 language, recording conditions and dataset size as sources of non-IID data. Pratihar and Sankar~\cite{pratihar2025}
-fuse speech with other biomarkers in a federated framework, and in our previous work~\cite{alhawiti2025} we combined
-handcrafted voice biomarkers with contrastive embeddings in a decentralized hybrid model. Ahammad~\cite{ahammad2026}
+fuse speech with other biomarkers in a federated framework. Outside FL, in our previous work~\cite{alhawiti2025} we
+combined handcrafted voice biomarkers with contrastive embeddings in a decentralized hybrid architecture, without
+federated training. Ahammad~\cite{ahammad2026}
 argues, as we do, that generalization across datasets should take precedence over within-dataset accuracy, and
 combines cross-dataset evaluation with explainability in a federated setting. Most of these studies report
 performance on clients that contributed to training, and none, to our knowledge, combines a test on a site that never
@@ -132,7 +134,7 @@ evaluation. Table~\ref{tab:prior} summarizes the comparison.
 \centering\small
 \caption{Positioning against prior work on federated or cross-corpus PD speech detection, based on our reading of the
 published descriptions. \checkmark: reported as a primary analysis; --: not reported as a primary analysis;
-n.r.: not reported. $^{a}$Described as decentralized hybrid learning. $^{b}$Evaluates gradient-inversion attacks rather than membership inference.}\label{tab:prior}
+n.r.: not reported. $^{a}$Decentralized hybrid architecture, but not federated training. $^{b}$Evaluates gradient-inversion attacks rather than membership inference.}\label{tab:prior}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
@@ -144,7 +146,7 @@ Ibarra et al. 2023~\cite{ibarra2023} & -- & -- & -- & -- & -- & -- \\
 Quan et al. 2025 (FedOcw)~\cite{quan2025fedocw} & \checkmark & n.r. & -- & -- & -- & -- \\
 Pratihar and Sankar 2025~\cite{pratihar2025} & \checkmark & -- & -- & -- & -- & -- \\
 Tayebi Arasteh et al. 2025~\cite{tayebiarasteh2025dp} & -- & -- & --$^{b}$ & \checkmark & -- & -- \\
-Alhawiti 2025~\cite{alhawiti2025} & \checkmark$^{a}$ & -- & -- & -- & -- & -- \\
+Alhawiti 2025~\cite{alhawiti2025} & --$^{a}$ & -- & -- & -- & -- & -- \\
 Ahammad 2026~\cite{ahammad2026} & \checkmark & \checkmark & -- & -- & -- & -- \\
 Hernandez et al. 2026~\cite{langshift2026} & -- & \checkmark & -- & -- & -- & -- \\
 Kim et al. 2026~\cite{langortho2026} & -- & \checkmark & -- & -- & -- & -- \\

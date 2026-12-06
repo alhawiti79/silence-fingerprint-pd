@@ -13,7 +13,7 @@ Primary category: eess.AS (Audio and Speech Processing)
 Cross-lists: cs.LG (Machine Learning), cs.SD (Sound)
 
 Comments:
-23 pages, 3 figures, 10 tables. Submitted to Applied Intelligence
+23 pages, 3 figures, 10 tables. Submitted to Applied Intelligence. Code: https://github.com/alhawiti79/silence-fingerprint-pd
 
 License (recommended): CC BY 4.0 (Creative Commons Attribution 4.0)
 
@@ -21,6 +21,4 @@ Source package: manuscript/arxiv_submission.zip
   main.tex, main.bbl (precompiled bibliography), sn-jnl.cls, sn-mathphys-num.bst,
   generated/ (numbers and tables), figures/ (PDF figures). Compiles with pdflatex (two passes).
 
-Before uploading, check:
-  - Code-availability URL is still a placeholder (https://github.com/<to-be-filled>); fill it once the
-    repository is public, or leave the placeholder and update in a later arXiv version.
+Code repository: https://github.com/alhawiti79/silence-fingerprint-pd (must be public before the arXiv listing goes live)

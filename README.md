@@ -3,6 +3,8 @@
 Code for the paper *"Silence as a Site Fingerprint: Private, Label-Free Adaptation and Shortcut Auditing for
 Federated Parkinson's Speech Detection"* (K. M. Alhawiti, under review).
 
+Repository: https://github.com/alhawiti79/silence-fingerprint-pd
+
 It contains feature extraction, the federated simulation (FedAvg, FedProx, FedLO, mitigations), per-speaker DP-SGD,
 membership-inference attacks, differentially private release of silence fingerprints, label-free threshold
 calibration, a reusable shortcut-audit tool, the pre-registration files, and the script that generates every number,

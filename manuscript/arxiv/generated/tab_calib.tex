@@ -1,0 +1,17 @@
+\begin{tabular}{llccc}
+\toprule
+Model & Calibration & MDVR & IT & Iyer \\
+\midrule
+FedProx & threshold 0.5 & 0.76 & 0.65 & 0.50 \\
+ & quantile matching & 0.73 & 0.83 & 0.58 \\
+ & EM prior shift & 0.73 & 0.54 & 0.51 \\
+\midrule
+FedAvg + silence centering & threshold 0.5 & 0.50 & 0.79 & 0.56 \\
+ & quantile matching & 0.79 & 0.83 & 0.50 \\
+ & EM prior shift & 0.50 & 0.79 & 0.51 \\
+\midrule
+FedAvg + SC-FiLM & threshold 0.5 & 0.53 & 0.62 & 0.50 \\
+ & quantile matching & 0.79 & 0.78 & 0.47 \\
+ & EM prior shift & 0.50 & 0.54 & 0.50 \\
+\bottomrule
+\end{tabular}

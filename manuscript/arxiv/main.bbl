@@ -1,0 +1,712 @@
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{42}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{McMahan et~al.}{2017}]{fedavg}
+\begin{bchapter}
+\bauthor{\bsnm{McMahan}, \binits{B.}},
+\bauthor{\bsnm{Moore}, \binits{E.}},
+\bauthor{\bsnm{Ramage}, \binits{D.}},
+\bauthor{\bsnm{Hampson}, \binits{S.}},
+\bauthor{\bsnm{Arcas}, \binits{B.}}:
+\bctitle{Communication-efficient learning of deep networks from decentralized
+  data}.
+In: \bbtitle{Proc. 20th International Conference on Artificial Intelligence and
+  Statistics (AISTATS)},
+pp. \bfpage{1273}--\blpage{1282}
+(\byear{2017})
+\end{bchapter}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{Tayebi~Arasteh
+  et~al.}{2023}]{tayebiarasteh2023fl}
+\begin{bchapter}
+\bauthor{\bsnm{Tayebi~Arasteh}, \binits{S.}},
+\bauthor{\bsnm{R{\'i}os-Urrego}, \binits{C.D.}},
+\bauthor{\bsnm{N{\"o}th}, \binits{E.}},
+\bauthor{\bsnm{Maier}, \binits{A.}},
+\bauthor{\bsnm{Yang}, \binits{S.H.}},
+\bauthor{\bsnm{Rusz}, \binits{J.}},
+\bauthor{\bsnm{Orozco-Arroyave}, \binits{J.R.}}:
+\bctitle{Federated learning for secure development of {AI} models for
+  {Parkinson's} disease detection using speech from different languages}.
+In: \bbtitle{Proc. Interspeech 2023},
+pp. \bfpage{5003}--\blpage{5007}
+(\byear{2023}).
+\doiurl{10.21437/Interspeech.2023-2108}
+\end{bchapter}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Sarlas et~al.}{2023}]{sarlas2023}
+\begin{bchapter}
+\bauthor{\bsnm{Sarlas}, \binits{A.}},
+\bauthor{\bsnm{Kalafatelis}, \binits{A.}},
+\bauthor{\bsnm{Alexandridis}, \binits{G.}},
+\bauthor{\bsnm{Kourtis}, \binits{M.-A.}},
+\bauthor{\bsnm{Trakadas}, \binits{P.}}:
+\bctitle{Exploring federated learning for speech-based {Parkinson's} disease
+  detection}.
+In: \bbtitle{Proc. 18th International Conference on Availability, Reliability
+  and Security (ARES '23)},
+pp. \bfpage{102}--\blpage{11026}.
+\bpublisher{ACM}, \blocation{???}
+(\byear{2023}).
+\doiurl{10.1145/3600160.3605088}
+\end{bchapter}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{Abadi et~al.}{2016}]{abadi2016}
+\begin{bchapter}
+\bauthor{\bsnm{Abadi}, \binits{M.}},
+\bauthor{\bsnm{Chu}, \binits{A.}},
+\bauthor{\bsnm{Goodfellow}, \binits{I.}},
+\bauthor{\bsnm{McMahan}, \binits{H.B.}},
+\bauthor{\bsnm{Mironov}, \binits{I.}},
+\bauthor{\bsnm{Talwar}, \binits{K.}},
+\bauthor{\bsnm{Zhang}, \binits{L.}}:
+\bctitle{Deep learning with differential privacy}.
+In: \bbtitle{Proc. ACM SIGSAC Conference on Computer and Communications
+  Security (CCS)},
+pp. \bfpage{308}--\blpage{318}
+(\byear{2016})
+\end{bchapter}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{Alhawiti}{2025}]{alhawiti2025}
+\begin{barticle}
+\bauthor{\bsnm{Alhawiti}, \binits{K.M.}}:
+\batitle{Multi-modal decentralized hybrid learning for early {Parkinson's}
+  detection using voice biomarkers and contrastive speech embeddings}.
+\bjtitle{Sensors}
+\bvolume{25}(\bissue{22}),
+\bfpage{6959}
+(\byear{2025})
+\doiurl{10.3390/s25226959}
+\end{barticle}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Jouaiti and Ma}{2026}]{silence2026}
+\begin{botherref}
+\oauthor{\bsnm{Jouaiti}, \binits{M.}},
+\oauthor{\bsnm{Ma}, \binits{N.}}:
+All {I} Hear is Noise: Investigating {Clever Hans} Effects in Clinical Speech
+  Datasets
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Quan et~al.}{2025}]{quan2025fedocw}
+\begin{botherref}
+\oauthor{\bsnm{Quan}, \binits{C.}},
+\oauthor{\bsnm{Chen}, \binits{Z.}},
+\oauthor{\bsnm{Ren}, \binits{K.}},
+\oauthor{\bsnm{Luo}, \binits{Z.}}:
+{FedOcw}: optimized federated learning for cross-lingual speech-based
+  {Parkinson's} disease detection.
+npj Digital Medicine
+\textbf{8}
+(2025)
+\doiurl{10.1038/s41746-025-01763-3}
+\end{botherref}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Pratihar and Sankar}{2025}]{pratihar2025}
+\begin{barticle}
+\bauthor{\bsnm{Pratihar}, \binits{R.}},
+\bauthor{\bsnm{Sankar}, \binits{R.}}:
+\batitle{Integrative federated learning framework for multimodal {Parkinson's}
+  disease biomarker fusion}.
+\bjtitle{Computers}
+\bvolume{14}(\bissue{9}),
+\bfpage{388}
+(\byear{2025})
+\doiurl{10.3390/computers14090388}
+\end{barticle}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{Ahammad}{2026}]{ahammad2026}
+\begin{barticle}
+\bauthor{\bsnm{Ahammad}, \binits{I.}}:
+\batitle{Generalization over accuracy: A cross-dataset, explainable, and
+  federated learning framework for {Parkinson's} disease detection}.
+\bjtitle{Digital Health}
+\bvolume{12},
+\bfpage{20552076261467837}
+(\byear{2026})
+\doiurl{10.1177/20552076261467837}
+\end{barticle}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{Wen et~al.}{2026}]{wen2026fed}
+\begin{botherref}
+\oauthor{\bsnm{Wen}, \binits{P.}},
+\oauthor{\bsnm{Li}, \binits{Y.}},
+\oauthor{\bsnm{Tang}, \binits{Z.}},
+\oauthor{\bsnm{Sengur}, \binits{A.}},
+\oauthor{\bsnm{Acharya}, \binits{U.R.}}:
+Cloud-Assisted Privacy-Preserving Federated Learning for Speech-Based
+  {Parkinson's} Disease Diagnosis.
+SSRN preprint, abstract 7305289
+(2026).
+\doiurl{10.2139/ssrn.7305289}
+\end{botherref}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{Ibarra et~al.}{2023}]{ibarra2023}
+\begin{barticle}
+\bauthor{\bsnm{Ibarra}, \binits{E.}},
+\bauthor{\bsnm{Arias-Londo{\~n}o}, \binits{J.}},
+\bauthor{\bsnm{Za{\~n}artu}, \binits{M.}},
+\bauthor{\bsnm{Godino-Llorente}, \binits{J.}}:
+\batitle{Towards a corpus (and language)-independent screening of {Parkinson's}
+  disease from voice and speech through domain adaptation}.
+\bjtitle{Bioengineering}
+\bvolume{10}(\bissue{11}),
+\bfpage{1316}
+(\byear{2023})
+\doiurl{10.3390/bioengineering10111316}
+\end{barticle}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Tayebi~Arasteh
+  et~al.}{2025}]{tayebiarasteh2025dp}
+\begin{barticle}
+\bauthor{\bsnm{Tayebi~Arasteh}, \binits{S.}},
+\bauthor{\bsnm{Lotfinia}, \binits{M.}},
+\bauthor{\bsnm{Perez-Toro}, \binits{P.A.}},
+\bauthor{\bsnm{Arias-Vergara}, \binits{T.}},
+\bauthor{\bsnm{Ranji}, \binits{M.}},
+\bauthor{\bsnm{Orozco-Arroyave}, \binits{J.R.}},
+\bauthor{\bsnm{Schuster}, \binits{M.}},
+\bauthor{\bsnm{Maier}, \binits{A.}},
+\bauthor{\bsnm{Yang}, \binits{S.H.}}:
+\batitle{Differential privacy enables fair and accurate {AI}-based analysis of
+  speech disorders while protecting patient data}.
+\bjtitle{npj Artificial Intelligence}
+(\byear{2025})
+\doiurl{10.1038/s44387-025-00040-8} .
+\bcomment{arXiv:2409.19078}
+\end{barticle}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Hernandez et~al.}{2026}]{langshift2026}
+\begin{botherref}
+\oauthor{\bsnm{Hernandez}, \binits{A.}},
+\oauthor{\bsnm{Yeo}, \binits{E.}},
+\oauthor{\bsnm{Choi}, \binits{K.}},
+\oauthor{\bsnm{Li}, \binits{C.-J.}},
+\oauthor{\bsnm{Yue}, \binits{Z.}},
+\oauthor{\bsnm{Das}, \binits{R.K.}},
+\oauthor{\bsnm{Rusz}, \binits{J.}},
+\oauthor{\bsnm{Magimai-Doss}, \binits{M.}},
+\oauthor{\bsnm{Orozco-Arroyave}, \binits{J.R.}},
+\oauthor{\bsnm{Arias-Vergara}, \binits{T.}},
+\oauthor{\bsnm{Maier}, \binits{A.}},
+\oauthor{\bsnm{N{\"o}th}, \binits{E.}},
+\oauthor{\bsnm{Mortensen}, \binits{D.R.}},
+\oauthor{\bsnm{Harwath}, \binits{D.}},
+\oauthor{\bsnm{Perez-Toro}, \binits{P.A.}}:
+Adapting Self-Supervised Speech Representations for Cross-lingual Dysarthria
+  Detection in {Parkinson's} Disease
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{Kim et~al.}{2026}]{langortho2026}
+\begin{botherref}
+\oauthor{\bsnm{Kim}, \binits{M.}},
+\oauthor{\bsnm{Yeo}, \binits{E.}},
+\oauthor{\bsnm{Choi}, \binits{K.}},
+\oauthor{\bsnm{Kim}, \binits{J.-W.}}:
+Language Orthogonalization of Self-Supervised Speech Representations for
+  Cross-lingual {Parkinson's} Detection
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 15
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2022}]{wavlm}
+\begin{barticle}
+\bauthor{\bsnm{Chen}, \binits{S.}},
+\bauthor{\bsnm{Wang}, \binits{C.}},
+\bauthor{\bsnm{Chen}, \binits{Z.}},
+\bauthor{\bsnm{Wu}, \binits{Y.}},
+\bauthor{\bsnm{Liu}, \binits{S.}},
+\bauthor{\bsnm{Chen}, \binits{Z.}},
+\bauthor{\bsnm{Li}, \binits{J.}},
+\bauthor{\bsnm{Kanda}, \binits{N.}},
+\bauthor{\bsnm{Yoshioka}, \binits{T.}},
+\bauthor{\bsnm{Xiao}, \binits{X.}},
+\bauthor{\bsnm{Wu}, \binits{J.}},
+\bauthor{\bsnm{Zhou}, \binits{L.}},
+\bauthor{\bsnm{Ren}, \binits{S.}},
+\bauthor{\bsnm{Qian}, \binits{Y.}},
+\bauthor{\bsnm{Qian}, \binits{Y.}},
+\bauthor{\bsnm{Wu}, \binits{J.}},
+\bauthor{\bsnm{Zeng}, \binits{M.}},
+\bauthor{\bsnm{Yu}, \binits{X.}},
+\bauthor{\bsnm{Wei}, \binits{F.}}:
+\batitle{{WavLM}: Large-scale self-supervised pre-training for full stack
+  speech processing}.
+\bjtitle{IEEE Journal of Selected Topics in Signal Processing}
+\bvolume{16}(\bissue{6}),
+\bfpage{1505}--\blpage{1518}
+(\byear{2022})
+\end{barticle}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{Alsulaimawi}{2026}]{alsulaimawi2026}
+\begin{botherref}
+\oauthor{\bsnm{Alsulaimawi}, \binits{Z.}}:
+One-Shot Federated Ridge Regression: Exact Recovery via Sufficient Statistic
+  Aggregation
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{Fan{\`i} et~al.}{2024}]{fani2024fed3r}
+\begin{bchapter}
+\bauthor{\bsnm{Fan{\`i}}, \binits{E.}},
+\bauthor{\bsnm{Camoriano}, \binits{R.}},
+\bauthor{\bsnm{Caputo}, \binits{B.}},
+\bauthor{\bsnm{Ciccone}, \binits{M.}}:
+\bctitle{Accelerating heterogeneous federated learning with closed-form
+  classifiers}.
+In: \bbtitle{Proc. 41st International Conference on Machine Learning (ICML)}
+(\byear{2024}).
+\bcomment{arXiv:2406.01116; first presented at a NeurIPS 2023 workshop as
+  Fed3R}
+\end{bchapter}
+\endbibitem
+
+%%% 18
+\bibitem[\protect\citeauthoryear{Geirhos et~al.}{2020}]{geirhos2020}
+\begin{barticle}
+\bauthor{\bsnm{Geirhos}, \binits{R.}},
+\bauthor{\bsnm{Jacobsen}, \binits{J.-H.}},
+\bauthor{\bsnm{Michaelis}, \binits{C.}},
+\bauthor{\bsnm{Zemel}, \binits{R.}},
+\bauthor{\bsnm{Brendel}, \binits{W.}},
+\bauthor{\bsnm{Bethge}, \binits{M.}},
+\bauthor{\bsnm{Wichmann}, \binits{F.A.}}:
+\batitle{Shortcut learning in deep neural networks}.
+\bjtitle{Nature Machine Intelligence}
+\bvolume{2}(\bissue{11}),
+\bfpage{665}--\blpage{673}
+(\byear{2020})
+\end{barticle}
+\endbibitem
+
+%%% 19
+\bibitem[\protect\citeauthoryear{Shukla et~al.}{2026}]{shukla2026}
+\begin{barticle}
+\bauthor{\bsnm{Shukla}, \binits{S.}},
+\bauthor{\bsnm{Naliyatthaliyazchayil}, \binits{P.}},
+\bauthor{\bsnm{Gichoya}, \binits{J.W.}},
+\bauthor{\bsnm{Purkayastha}, \binits{S.}}:
+\batitle{Demographic confounding in voice-based {Parkinson} disease screening:
+  Methodological analysis of the {Bridge2AI} voice dataset}.
+\bjtitle{Journal of Medical Internet Research}
+\bvolume{28},
+\bfpage{95609}
+(\byear{2026})
+\doiurl{10.2196/95609}
+\end{barticle}
+\endbibitem
+
+%%% 20
+\bibitem[\protect\citeauthoryear{Mironov}{2017}]{mironov2017}
+\begin{bchapter}
+\bauthor{\bsnm{Mironov}, \binits{I.}}:
+\bctitle{R{\'e}nyi differential privacy}.
+In: \bbtitle{Proc. IEEE 30th Computer Security Foundations Symposium (CSF)},
+pp. \bfpage{263}--\blpage{275}
+(\byear{2017})
+\end{bchapter}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{Carlini et~al.}{2022}]{lira}
+\begin{bchapter}
+\bauthor{\bsnm{Carlini}, \binits{N.}},
+\bauthor{\bsnm{Chien}, \binits{S.}},
+\bauthor{\bsnm{Nasr}, \binits{M.}},
+\bauthor{\bsnm{Song}, \binits{S.}},
+\bauthor{\bsnm{Terzis}, \binits{A.}},
+\bauthor{\bsnm{Tram{\`e}r}, \binits{F.}}:
+\bctitle{Membership inference attacks from first principles}.
+In: \bbtitle{Proc. IEEE Symposium on Security and Privacy (SP)},
+pp. \bfpage{1897}--\blpage{1914}
+(\byear{2022})
+\end{bchapter}
+\endbibitem
+
+%%% 22
+\bibitem[\protect\citeauthoryear{Homer et~al.}{2008}]{homer2008}
+\begin{barticle}
+\bauthor{\bsnm{Homer}, \binits{N.}}, \betal:
+\batitle{Resolving individuals contributing trace amounts of {DNA} to highly
+  complex mixtures using high-density {SNP} genotyping microarrays}.
+\bjtitle{PLoS Genetics}
+\bvolume{4}(\bissue{8}),
+\bfpage{1000167}
+(\byear{2008})
+\end{barticle}
+\endbibitem
+
+%%% 23
+\bibitem[\protect\citeauthoryear{Dwork et~al.}{2015}]{dwork2015}
+\begin{bchapter}
+\bauthor{\bsnm{Dwork}, \binits{C.}},
+\bauthor{\bsnm{Smith}, \binits{A.}},
+\bauthor{\bsnm{Steinke}, \binits{T.}},
+\bauthor{\bsnm{Ullman}, \binits{J.}},
+\bauthor{\bsnm{Vadhan}, \binits{S.}}:
+\bctitle{Robust traceability from trace amounts}.
+In: \bbtitle{Proc. IEEE 56th Annual Symposium on Foundations of Computer
+  Science (FOCS)},
+pp. \bfpage{650}--\blpage{669}
+(\byear{2015})
+\end{bchapter}
+\endbibitem
+
+%%% 24
+\bibitem[\protect\citeauthoryear{Balle and Wang}{2018}]{balle2018}
+\begin{bchapter}
+\bauthor{\bsnm{Balle}, \binits{B.}},
+\bauthor{\bsnm{Wang}, \binits{Y.-X.}}:
+\bctitle{Improving the {Gaussian} mechanism for differential privacy:
+  Analytical calibration and optimal denoising}.
+In: \bbtitle{Proc. 35th International Conference on Machine Learning (ICML)},
+pp. \bfpage{394}--\blpage{403}
+(\byear{2018})
+\end{bchapter}
+\endbibitem
+
+%%% 25
+\bibitem[\protect\citeauthoryear{Bonawitz et~al.}{2017}]{bonawitz2017}
+\begin{bchapter}
+\bauthor{\bsnm{Bonawitz}, \binits{K.}}, \betal:
+\bctitle{Practical secure aggregation for privacy-preserving machine learning}.
+In: \bbtitle{Proc. ACM SIGSAC Conference on Computer and Communications
+  Security (CCS)},
+pp. \bfpage{1175}--\blpage{1191}
+(\byear{2017})
+\end{bchapter}
+\endbibitem
+
+%%% 26
+\bibitem[\protect\citeauthoryear{Eyben et~al.}{2016}]{egemaps}
+\begin{barticle}
+\bauthor{\bsnm{Eyben}, \binits{F.}},
+\bauthor{\bsnm{Scherer}, \binits{K.R.}},
+\bauthor{\bsnm{Schuller}, \binits{B.W.}},
+\bauthor{\bsnm{Sundberg}, \binits{J.}},
+\bauthor{\bsnm{Andr{\'e}}, \binits{E.}},
+\bauthor{\bsnm{Busso}, \binits{C.}},
+\bauthor{\bsnm{Devillers}, \binits{L.Y.}},
+\bauthor{\bsnm{Epps}, \binits{J.}},
+\bauthor{\bsnm{Laukka}, \binits{P.}},
+\bauthor{\bsnm{Narayanan}, \binits{S.S.}},
+\bauthor{\bsnm{Truong}, \binits{K.P.}}:
+\batitle{The {Geneva} minimalistic acoustic parameter set ({GeMAPS}) for voice
+  research and affective computing}.
+\bjtitle{IEEE Transactions on Affective Computing}
+\bvolume{7}(\bissue{2}),
+\bfpage{190}--\blpage{202}
+(\byear{2016})
+\end{barticle}
+\endbibitem
+
+%%% 27
+\bibitem[\protect\citeauthoryear{Eyben et~al.}{2010}]{opensmile}
+\begin{bchapter}
+\bauthor{\bsnm{Eyben}, \binits{F.}},
+\bauthor{\bsnm{W{\"o}llmer}, \binits{M.}},
+\bauthor{\bsnm{Schuller}, \binits{B.}}:
+\bctitle{{openSMILE}: the {Munich} versatile and fast open-source audio feature
+  extractor}.
+In: \bbtitle{Proc. 18th ACM International Conference on Multimedia},
+pp. \bfpage{1459}--\blpage{1462}
+(\byear{2010})
+\end{bchapter}
+\endbibitem
+
+%%% 28
+\bibitem[\protect\citeauthoryear{Desplanques et~al.}{2020}]{ecapa}
+\begin{bchapter}
+\bauthor{\bsnm{Desplanques}, \binits{B.}},
+\bauthor{\bsnm{Thienpondt}, \binits{J.}},
+\bauthor{\bsnm{Demuynck}, \binits{K.}}:
+\bctitle{{ECAPA-TDNN}: Emphasized channel attention, propagation and
+  aggregation in {TDNN} based speaker verification}.
+In: \bbtitle{Proc. Interspeech 2020},
+pp. \bfpage{3830}--\blpage{3834}
+(\byear{2020})
+\end{bchapter}
+\endbibitem
+
+%%% 29
+\bibitem[\protect\citeauthoryear{Valk and Alum{\"a}e}{2021}]{voxlingua}
+\begin{bchapter}
+\bauthor{\bsnm{Valk}, \binits{J.}},
+\bauthor{\bsnm{Alum{\"a}e}, \binits{T.}}:
+\bctitle{{VoxLingua107}: a dataset for spoken language recognition}.
+In: \bbtitle{Proc. IEEE Spoken Language Technology Workshop (SLT)},
+pp. \bfpage{652}--\blpage{658}
+(\byear{2021})
+\end{bchapter}
+\endbibitem
+
+%%% 30
+\bibitem[\protect\citeauthoryear{Ravanelli et~al.}{2021}]{speechbrain}
+\begin{botherref}
+\oauthor{\bsnm{Ravanelli}, \binits{M.}}, et al.:
+{SpeechBrain}: A General-Purpose Speech Toolkit
+(2021)
+\end{botherref}
+\endbibitem
+
+%%% 31
+\bibitem[\protect\citeauthoryear{Beutel et~al.}{2020}]{flower}
+\begin{botherref}
+\oauthor{\bsnm{Beutel}, \binits{D.J.}},
+\oauthor{\bsnm{Topal}, \binits{T.}},
+\oauthor{\bsnm{Mathur}, \binits{A.}},
+\oauthor{\bsnm{Qiu}, \binits{X.}},
+\oauthor{\bsnm{Fernandez-Marques}, \binits{J.}},
+\oauthor{\bsnm{Gao}, \binits{Y.}},
+\oauthor{\bsnm{Sani}, \binits{L.}},
+\oauthor{\bsnm{Li}, \binits{K.H.}},
+\oauthor{\bsnm{Parcollet}, \binits{T.}},
+\oauthor{\bsnm{Gusm{\~a}o}, \binits{P.P.B.}},
+\oauthor{\bsnm{Lane}, \binits{N.D.}}:
+Flower: A Friendly Federated Learning Research Framework
+(2020)
+\end{botherref}
+\endbibitem
+
+%%% 32
+\bibitem[\protect\citeauthoryear{Li et~al.}{2020}]{fedprox}
+\begin{bchapter}
+\bauthor{\bsnm{Li}, \binits{T.}},
+\bauthor{\bsnm{Sahu}, \binits{A.K.}},
+\bauthor{\bsnm{Zaheer}, \binits{M.}},
+\bauthor{\bsnm{Sanjabi}, \binits{M.}},
+\bauthor{\bsnm{Talwalkar}, \binits{A.}},
+\bauthor{\bsnm{Smith}, \binits{V.}}:
+\bctitle{Federated optimization in heterogeneous networks}.
+In: \bbtitle{Proc. Machine Learning and Systems (MLSys)},
+vol. \bseriesno{2},
+pp. \bfpage{429}--\blpage{450}
+(\byear{2020})
+\end{bchapter}
+\endbibitem
+
+%%% 33
+\bibitem[\protect\citeauthoryear{Ganin et~al.}{2016}]{dann}
+\begin{barticle}
+\bauthor{\bsnm{Ganin}, \binits{Y.}},
+\bauthor{\bsnm{Ustinova}, \binits{E.}},
+\bauthor{\bsnm{Ajakan}, \binits{H.}},
+\bauthor{\bsnm{Germain}, \binits{P.}},
+\bauthor{\bsnm{Larochelle}, \binits{H.}},
+\bauthor{\bsnm{Laviolette}, \binits{F.}},
+\bauthor{\bsnm{Marchand}, \binits{M.}},
+\bauthor{\bsnm{Lempitsky}, \binits{V.}}:
+\batitle{Domain-adversarial training of neural networks}.
+\bjtitle{Journal of Machine Learning Research}
+\bvolume{17}(\bissue{59}),
+\bfpage{1}--\blpage{35}
+(\byear{2016})
+\end{barticle}
+\endbibitem
+
+%%% 34
+\bibitem[\protect\citeauthoryear{Perez et~al.}{2018}]{film}
+\begin{bchapter}
+\bauthor{\bsnm{Perez}, \binits{E.}},
+\bauthor{\bsnm{Strub}, \binits{F.}},
+\bauthor{\bsnm{Vries}, \binits{H.}},
+\bauthor{\bsnm{Dumoulin}, \binits{V.}},
+\bauthor{\bsnm{Courville}, \binits{A.}}:
+\bctitle{{FiLM}: Visual reasoning with a general conditioning layer}.
+In: \bbtitle{Proc. AAAI Conference on Artificial Intelligence},
+vol. \bseriesno{32}
+(\byear{2018})
+\end{bchapter}
+\endbibitem
+
+%%% 35
+\bibitem[\protect\citeauthoryear{Saerens et~al.}{2002}]{saerens2002}
+\begin{barticle}
+\bauthor{\bsnm{Saerens}, \binits{M.}},
+\bauthor{\bsnm{Latinne}, \binits{P.}},
+\bauthor{\bsnm{Decaestecker}, \binits{C.}}:
+\batitle{Adjusting the outputs of a classifier to new a priori probabilities: A
+  simple procedure}.
+\bjtitle{Neural Computation}
+\bvolume{14}(\bissue{1}),
+\bfpage{21}--\blpage{41}
+(\byear{2002})
+\end{barticle}
+\endbibitem
+
+%%% 36
+\bibitem[\protect\citeauthoryear{Yousefpour et~al.}{2021}]{opacus}
+\begin{botherref}
+\oauthor{\bsnm{Yousefpour}, \binits{A.}}, et al.:
+{Opacus}: User-Friendly Differential Privacy Library in {PyTorch}
+(2021)
+\end{botherref}
+\endbibitem
+
+%%% 37
+\bibitem[\protect\citeauthoryear{Jaeger et~al.}{2019}]{mdvr}
+\begin{botherref}
+\oauthor{\bsnm{Jaeger}, \binits{H.}},
+\oauthor{\bsnm{Trivedi}, \binits{D.}},
+\oauthor{\bsnm{Stadtschnitzer}, \binits{M.}}:
+Mobile Device Voice Recordings at {King's College London} ({MDVR-KCL}) from
+  both early and advanced {Parkinson's} disease patients and healthy controls.
+Zenodo
+(2019).
+\doiurl{10.5281/zenodo.2867216}
+\end{botherref}
+\endbibitem
+
+%%% 38
+\bibitem[\protect\citeauthoryear{Dimauro et~al.}{2017}]{dimauro2017}
+\begin{barticle}
+\bauthor{\bsnm{Dimauro}, \binits{G.}},
+\bauthor{\bsnm{Di~Nicola}, \binits{V.}},
+\bauthor{\bsnm{Bevilacqua}, \binits{V.}},
+\bauthor{\bsnm{Caivano}, \binits{D.}},
+\bauthor{\bsnm{Girardi}, \binits{F.}}:
+\batitle{Assessment of speech intelligibility in {Parkinson's} disease using a
+  speech-to-text system}.
+\bjtitle{IEEE Access}
+\bvolume{5},
+\bfpage{22199}--\blpage{22208}
+(\byear{2017})
+\doiurl{10.1109/ACCESS.2017.2762475}
+\end{barticle}
+\endbibitem
+
+%%% 39
+\bibitem[\protect\citeauthoryear{Iyer et~al.}{2023a}]{iyer2023}
+\begin{barticle}
+\bauthor{\bsnm{Iyer}, \binits{A.}},
+\bauthor{\bsnm{Kemp}, \binits{A.}},
+\bauthor{\bsnm{Rahmatallah}, \binits{Y.}},
+\bauthor{\bsnm{Pillai}, \binits{L.}},
+\bauthor{\bsnm{Glover}, \binits{A.}},
+\bauthor{\bsnm{Prior}, \binits{F.}},
+\bauthor{\bsnm{Larson-Prior}, \binits{L.}},
+\bauthor{\bsnm{Virmani}, \binits{T.}}:
+\batitle{A machine learning method to process voice samples for identification
+  of {Parkinson's} disease}.
+\bjtitle{Scientific Reports}
+\bvolume{13},
+\bfpage{20615}
+(\byear{2023})
+\doiurl{10.1038/s41598-023-47568-w}
+\end{barticle}
+\endbibitem
+
+%%% 40
+\bibitem[\protect\citeauthoryear{Iyer et~al.}{2023b}]{iyerdata}
+\begin{botherref}
+\oauthor{\bsnm{Iyer}, \binits{A.}}, et al.:
+Voice Samples for Patients with {Parkinson's} Disease and Healthy Controls.
+figshare
+(2023).
+\doiurl{10.6084/m9.figshare.23849127}
+\end{botherref}
+\endbibitem
+
+%%% 41
+\bibitem[\protect\citeauthoryear{Pedregosa et~al.}{2011}]{sklearn}
+\begin{barticle}
+\bauthor{\bsnm{Pedregosa}, \binits{F.}}, \betal:
+\batitle{Scikit-learn: Machine learning in {Python}}.
+\bjtitle{Journal of Machine Learning Research}
+\bvolume{12},
+\bfpage{2825}--\blpage{2830}
+(\byear{2011})
+\end{barticle}
+\endbibitem
+
+%%% 42
+\bibitem[\protect\citeauthoryear{DeLong et~al.}{1988}]{delong1988}
+\begin{barticle}
+\bauthor{\bsnm{DeLong}, \binits{E.R.}},
+\bauthor{\bsnm{DeLong}, \binits{D.M.}},
+\bauthor{\bsnm{Clarke-Pearson}, \binits{D.L.}}:
+\batitle{Comparing the areas under two or more correlated receiver operating
+  characteristic curves: A nonparametric approach}.
+\bjtitle{Biometrics}
+\bvolume{44}(\bissue{3}),
+\bfpage{837}--\blpage{845}
+(\byear{1988})
+\end{barticle}
+\endbibitem
+
+\end{thebibliography}

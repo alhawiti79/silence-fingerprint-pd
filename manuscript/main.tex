@@ -125,7 +125,10 @@ fuse speech with other biomarkers in a federated framework. Outside FL, in our p
 combined handcrafted voice biomarkers with contrastive embeddings in a decentralized hybrid architecture, without
 federated training. Ahammad~\cite{ahammad2026}
 argues, as we do, that generalization across datasets should take precedence over within-dataset accuracy, and
-combines cross-dataset evaluation with explainability in a federated setting. Most of these studies report
+combines cross-dataset evaluation with explainability in a federated setting. Wen et al.~\cite{wen2026fed} propose a
+cloud-assisted federated CNN--BiLSTM for speech-based PD detection, study gradient clipping and noise addition as
+privacy mechanisms (noise reduced predictive performance), and report very high leave-one-subject-out accuracy on the
+Italian PVS corpus; their evaluation remains within each corpus. Most of these studies report
 performance on clients that contributed to training, and none, to our knowledge, combines a test on a site that never
 participated with an audit of the recording-condition component of the signal and an empirical membership-inference
 evaluation. Table~\ref{tab:prior} summarizes the comparison.
@@ -134,7 +137,8 @@ evaluation. Table~\ref{tab:prior} summarizes the comparison.
 \centering\small
 \caption{Positioning against prior work on federated or cross-corpus PD speech detection, based on our reading of the
 published descriptions. \checkmark: reported as a primary analysis; --: not reported as a primary analysis;
-n.r.: not reported. $^{a}$Decentralized hybrid architecture, but not federated training. $^{b}$Evaluates gradient-inversion attacks rather than membership inference.}\label{tab:prior}
+(\checkmark): partially; n.r.: not reported. $^{a}$Decentralized hybrid architecture, but not federated training. $^{b}$Evaluates gradient-inversion attacks rather than membership inference. $^{c}$Clipping and noise addition
+are evaluated; formal privacy accounting is not described in the abstract.}\label{tab:prior}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
@@ -148,6 +152,7 @@ Pratihar and Sankar 2025~\cite{pratihar2025} & \checkmark & -- & -- & -- & -- & 
 Tayebi Arasteh et al. 2025~\cite{tayebiarasteh2025dp} & -- & -- & --$^{b}$ & \checkmark & -- & -- \\
 Alhawiti 2025~\cite{alhawiti2025} & --$^{a}$ & -- & -- & -- & -- & -- \\
 Ahammad 2026~\cite{ahammad2026} & \checkmark & \checkmark & -- & -- & -- & -- \\
+Wen et al. 2026~\cite{wen2026fed} & \checkmark & -- & n.r. & (\checkmark)$^{c}$ & -- & -- \\
 Hernandez et al. 2026~\cite{langshift2026} & -- & \checkmark & -- & -- & -- & -- \\
 Kim et al. 2026~\cite{langortho2026} & -- & \checkmark & -- & -- & -- & -- \\
 Jouaiti and Ma 2026~\cite{silence2026} & -- & -- & -- & -- & \checkmark & -- \\
@@ -176,7 +181,11 @@ as scanner type or hospital tokens in images. In speech, the analogous variables
 protocol, which differ systematically between patient and control recordings whenever the two groups were recorded at
 different times or places. Jouaiti and Ma~\cite{silence2026} showed that classifiers given only the non-speech parts of
 recordings match or exceed full-audio classifiers on some clinical speech corpora but not others. Our MDVR-KCL and
-Italian results agree with that picture. We extend it in two directions: we measure the shortcut inside FL pipelines and
+Italian results agree with that picture. Confounding is not limited to recording conditions: on the Bridge2AI Voice
+dataset, Shukla et al.~\cite{shukla2026} found that age alone matched a transformer's AUC for PD screening, and that
+performance fell substantially after age restriction, site control and propensity matching; they recommend
+demographic-only baselines and restricted evaluations as reporting standards. Our silence probe plays the same role for
+the recording chain. We extend the silence analysis in two directions: we measure the shortcut inside FL pipelines and
 on unseen sites, and we turn the same silence segments into a resource for privacy-preserving adaptation.
 
 \paragraph{Privacy in federated health models.} FL by itself does not provide formal privacy: model updates can leak

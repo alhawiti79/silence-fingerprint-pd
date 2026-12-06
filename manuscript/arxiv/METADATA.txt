@@ -1,0 +1,26 @@
+arXiv submission metadata (prepared locally; nothing has been uploaded)
+
+Title:
+Silence as a Site Fingerprint: Private, Label-Free Adaptation and Shortcut Auditing for Federated Parkinson's Speech Detection
+
+Authors:
+Khaled M. Alhawiti (University of Tabuk)
+
+Abstract (1555 characters; arXiv limit 1920):
+Federated learning (FL) is often proposed for speech-based Parkinson's disease (PD) detection because recordings are identifying health data that hospitals cannot pool. Two questions are rarely answered: does the federated model leak who took part, and does it work at a hospital that did not take part? Using three open corpora (English MDVR-KCL, Italian PVS, English telephone vowels), frozen WavLM and eGeMAPS features, and pre-registered leave-one-site-out protocols, we show that both questions can be addressed through the non-speech segments at the start and end of each recording. First, privacy: without protection, a likelihood-ratio membership attack identifies training speakers with AUC 0.78; per-speaker DP-SGD removes this leakage but lowers unseen-site AUC to 0.55 or less at epsilon <= 8. Releasing each site's one-shot silence statistics under the Gaussian mechanism instead keeps mean unseen-site AUC at 0.76 even at epsilon = 0.5 (0.74 without noise). Second, label-free calibration: setting the decision threshold on a new site by quantile matching raises balanced accuracy from 0.50 to 0.79 on MDVR-KCL without a single target label. Third, auditing: a classifier that sees only silence predicts the diagnosis with AUC 0.95 on the Italian corpus, and the site is decodable with AUC 1.00; we release a reusable audit tool. On the benchmark, unseen-site AUC is 0.684-0.723 for FedAvg/FedProx; centering features on silence statistics gives the best mean (0.744), but this gain is modest and fragile. Five negative results are reported.
+
+Primary category: eess.AS (Audio and Speech Processing)
+Cross-lists: cs.LG (Machine Learning), cs.SD (Sound)
+
+Comments:
+23 pages, 3 figures, 10 tables. Submitted to Applied Intelligence
+
+License (recommended): CC BY 4.0 (Creative Commons Attribution 4.0)
+
+Source package: manuscript/arxiv_submission.zip
+  main.tex, main.bbl (precompiled bibliography), sn-jnl.cls, sn-mathphys-num.bst,
+  generated/ (numbers and tables), figures/ (PDF figures). Compiles with pdflatex (two passes).
+
+Before uploading, check:
+  - Code-availability URL is still a placeholder (https://github.com/<to-be-filled>); fill it once the
+    repository is public, or leave the placeholder and update in a later arXiv version.

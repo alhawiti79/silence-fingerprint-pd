@@ -37,3 +37,6 @@ manuscript/*.fdb_latexmk
 # Springer Nature template files (download separately, see manuscript/README.md)
 manuscript/sn-jnl.cls
 manuscript/*.bst
+manuscript/arxiv/sn-jnl.cls
+manuscript/arxiv/*.bst
+manuscript/arxiv_submission.zip

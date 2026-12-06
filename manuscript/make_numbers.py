@@ -162,9 +162,9 @@ def cross_and_fl():
     put("fedlo-maxdiff", f"{e['max_abs_diff_PW']:.1e}".replace("e-", r"\times10^{-") + "}")
     # Stage 2 FL table
     fl = read("fl_results.csv")
-    names = {"local": "Local only", "central": "Centralised", "central_lo": "Centralised + FedLO",
+    names = {"local": "Local only", "central": "Centralized", "central_lo": "Centralized + FedLO",
              "fedavg": "FedAvg", "fedprox": "FedProx", "fedavg_lo": "FedAvg + FedLO",
-             "hybrid_central": "Hybrid head~\\cite{alhawiti2025}, centralised",
+             "hybrid_central": "Hybrid head~\\cite{alhawiti2025}, centralized",
              "hybrid_fedavg": "Hybrid head~\\cite{alhawiti2025}, FedAvg"}
     rows = []
     for m_, lab in names.items():
@@ -277,8 +277,8 @@ def mitigation():
     allu = pd.concat([mu, su[su.method.str.contains("scfilm")]], ignore_index=True)
     allp = pd.concat([mp, sp[sp.method.str.contains("scfilm")]], ignore_index=True)
     names = {"fedavg": "FedAvg", "fedprox": "FedProx", "fedavg_hc_z": "FedAvg + HC $z$-score",
-             "fedavg_hc_center": "FedAvg + HC centring", "fedavg_sil_z": "FedAvg + silence $z$-score",
-             "fedavg_sil_center": "FedAvg + silence centring", "fedprox_sil_center": "FedProx + silence centring",
+             "fedavg_hc_center": "FedAvg + HC centering", "fedavg_sil_z": "FedAvg + silence $z$-score",
+             "fedavg_sil_center": "FedAvg + silence centering", "fedprox_sil_center": "FedProx + silence centering",
              "fedavg_dann": "FedAvg + DANN", "fedprox_dann": "FedProx + DANN",
              "fedavg_scfilm": "FedAvg + SC-FiLM", "fedprox_scfilm": "FedProx + SC-FiLM"}
     rows = []
@@ -306,7 +306,7 @@ def mitigation():
     put("mit-n-cal", "5")
     # calibration table
     rows = []
-    for m_, lab in [("fedprox", "FedProx"), ("fedavg_sil_center", "FedAvg + silence centring"),
+    for m_, lab in [("fedprox", "FedProx"), ("fedavg_sil_center", "FedAvg + silence centering"),
                     ("fedavg_scfilm", "FedAvg + SC-FiLM")]:
         for cb, cl in [("fixed0.5", "threshold 0.5"), ("quantile", "quantile matching"), ("em_prior", "EM prior shift")]:
             q = cal[(cal.method == m_) & (cal.calib == cb)].set_index("held_out")
@@ -321,7 +321,7 @@ def mitigation():
     put("cal-em-collapse", str(int(((em < 0.15) | (em > 0.85)).sum()))); put("cal-em-n", str(len(em)))
     # figure: unseen-site AUC with CIs (small multiples)
     order = ["fedavg", "fedprox", "fedavg_dann", "fedavg_scfilm", "fedavg_sil_center", "fedprox_sil_center"]
-    labs = ["FedAvg", "FedProx", "FedAvg+DANN", "FedAvg+SC-FiLM", "FedAvg+sil. centring", "FedProx+sil. centring"]
+    labs = ["FedAvg", "FedProx", "FedAvg+DANN", "FedAvg+SC-FiLM", "FedAvg+sil. centering", "FedProx+sil. centering"]
     fig, axs = plt.subplots(1, 3, figsize=(7.0, 2.8), sharey=True)
     for ax, k in zip(axs, CLORDER):
         for i, m_ in enumerate(order):

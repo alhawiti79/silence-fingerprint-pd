@@ -132,22 +132,22 @@ evaluation. Table~\ref{tab:prior} summarizes the comparison.
 \centering\small
 \caption{Positioning against prior work on federated or cross-corpus PD speech detection, based on our reading of the
 published descriptions. \checkmark: reported as a primary analysis; --: not reported as a primary analysis;
-(\checkmark): partially.}\label{tab:prior}
+n.r.: not reported. $^{a}$Described as decentralized hybrid learning. $^{b}$Evaluates gradient-inversion attacks rather than membership inference.}\label{tab:prior}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Study & FL & Unseen-site test & Membership attack & DP & Shortcut audit & Label-free adaptation \\
 \midrule
 Tayebi Arasteh et al. 2023~\cite{tayebiarasteh2023fl} & \checkmark & -- & -- & -- & -- & -- \\
-Sarlas et al. 2023~\cite{sarlas2023} & \checkmark & -- & -- & -- & -- & -- \\
-Ibarra et al. 2023~\cite{ibarra2023} & -- & \checkmark & -- & -- & -- & (\checkmark) \\
-Quan et al. 2025 (FedOcw)~\cite{quan2025fedocw} & \checkmark & -- & -- & -- & -- & -- \\
+Sarlas et al. 2023~\cite{sarlas2023} & \checkmark & n.r. & -- & -- & -- & -- \\
+Ibarra et al. 2023~\cite{ibarra2023} & -- & -- & -- & -- & -- & -- \\
+Quan et al. 2025 (FedOcw)~\cite{quan2025fedocw} & \checkmark & n.r. & -- & -- & -- & -- \\
 Pratihar and Sankar 2025~\cite{pratihar2025} & \checkmark & -- & -- & -- & -- & -- \\
-Tayebi Arasteh et al. 2025~\cite{tayebiarasteh2025dp} & -- & -- & (\checkmark) & \checkmark & -- & -- \\
-Alhawiti 2025~\cite{alhawiti2025} & \checkmark & -- & -- & -- & -- & -- \\
+Tayebi Arasteh et al. 2025~\cite{tayebiarasteh2025dp} & -- & -- & --$^{b}$ & \checkmark & -- & -- \\
+Alhawiti 2025~\cite{alhawiti2025} & \checkmark$^{a}$ & -- & -- & -- & -- & -- \\
 Ahammad 2026~\cite{ahammad2026} & \checkmark & \checkmark & -- & -- & -- & -- \\
-Hernandez et al. 2026~\cite{langshift2026} & -- & \checkmark & -- & -- & -- & (\checkmark) \\
-Kim et al. 2026~\cite{langortho2026} & -- & \checkmark & -- & -- & -- & (\checkmark) \\
+Hernandez et al. 2026~\cite{langshift2026} & -- & \checkmark & -- & -- & -- & -- \\
+Kim et al. 2026~\cite{langortho2026} & -- & \checkmark & -- & -- & -- & -- \\
 Jouaiti and Ma 2026~\cite{silence2026} & -- & -- & -- & -- & \checkmark & -- \\
 \midrule
 This work & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
@@ -157,11 +157,12 @@ This work & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \ch
 
 \paragraph{Cross-corpus and cross-lingual PD detection.} Generalization across corpora has been studied mostly
 outside FL. Ibarra et al.~\cite{ibarra2023} used domain adaptation to move towards corpus- and language-independent
-screening from voice and speech, and showed that naive pooling of corpora leaves a large gap between within-corpus and
-cross-corpus performance. Self-supervised speech models such as WavLM~\cite{wavlm} encode language and channel
+screening from voice and speech, training a domain-adversarial model on labeled, pooled corpora and evaluating it
+with cross-validation over the pooled data rather than on a held-out corpus. Self-supervised speech models such as WavLM~\cite{wavlm} encode language and channel
 together with pathology. Hernandez et al.~\cite{langshift2026} shift embeddings towards a target language using
 healthy-control centroids, and Kim et al.~\cite{langortho2026} remove a language subspace estimated from healthy
-controls. Both approaches need data from the target domain (healthy controls) and are formulated centrally. Our FedLO
+controls. Both approaches need labeled data from the target domain (healthy-control recordings) and are formulated
+centrally. Our FedLO
 baseline follows the second idea but computes the projection from additive sufficient statistics, so it can be
 fitted federatedly in one round; exact one-shot federated ridge regression has been analyzed in general
 form~\cite{alsulaimawi2026,fani2024fed3r}. Our label-free variants replace healthy-control statistics by silence

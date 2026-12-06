@@ -38,8 +38,7 @@ decodable with AUC \R{audit-site}; we release a reusable audit tool. On the benc
 \R{fl-loco-fedavg}--\R{fl-loco-fedprox} for FedAvg/FedProx; centering features on silence statistics gives the best
 mean (\R{mit-fedprox_sil_center-mean}), but this gain is modest and fragile. Five negative results are reported.}
 
-\keywords{Parkinson's disease, speech, federated learning, differential privacy, shortcut learning, domain shift,
-membership inference}
+\keywords{Parkinson's disease, speech, federated learning, differential privacy, shortcut learning, membership inference}
 
 \maketitle
 
@@ -331,7 +330,9 @@ cached feature matrices, which keeps each federated experiment to minutes on a l
 frozen encoders, linear probes and a small fusion head reflects the intended setting: hospital sites with modest
 hardware, where a federated protocol must be cheap enough to run locally and simple enough to audit. Random seeds,
 fold assignments and calibration subsets are fixed and recorded, and the pre-registration files are part of the
-version history, so that the order in which plans and results were produced can be verified.
+version history, so that the order in which plans and results were produced can be verified. Analysis code was
+written with the assistance of a large language model (Claude, Anthropic); all code and outputs were verified by the
+author (see Statements and Declarations).
 
 % =====================================================================================================================
 \section{Results}\label{sec:results}
@@ -659,23 +660,38 @@ larger, access-controlled corpora that we could not use here; if their within-si
 silence component, the case for routine shortcut auditing in clinical speech research becomes stronger still.
 
 % =====================================================================================================================
-\section*{Declarations}
-\paragraph{Funding.} This research received no external funding.
-\paragraph{Competing interests.} The author declares no competing interests.
-\paragraph{Ethics approval.} Not applicable; only publicly released, de-identified corpora were analyzed under their
-licenses.
-\paragraph{Data availability.} MDVR-KCL: \url{https://doi.org/10.5281/zenodo.2867216} (CC BY 4.0). Italian Parkinson's
-Voice and Speech: \url{https://doi.org/10.21227/aw6b-tg17} (CC BY 4.0; public mirror
+\bmhead{Statements and Declarations}
+
+\noindent\textbf{Funding.} This research received no external funding.
+
+\noindent\textbf{Competing interests.} The author has no relevant financial or non-financial interests to disclose.
+
+\noindent\textbf{Ethics approval.} This study is a secondary analysis of publicly available, de-identified datasets;
+no new data were collected and no human participants were recruited. Ethical approval for the original data
+collections was obtained by the original investigators, as reported in their publications.
+
+\noindent\textbf{Consent to participate.} Not applicable (secondary analysis of public datasets).
+
+\noindent\textbf{Consent for publication.} Not applicable (secondary analysis of public datasets).
+
+\noindent\textbf{Data availability.} All corpora are publicly available. MDVR-KCL:
+\url{https://doi.org/10.5281/zenodo.2867216} (CC BY 4.0). Italian Parkinson's Voice and Speech:
+\url{https://doi.org/10.21227/aw6b-tg17} (CC BY 4.0; public mirror
 \url{https://huggingface.co/datasets/birgermoell/Italian_Parkinsons_Voice_and_Speech}). Iyer et al.:
 \url{https://doi.org/10.6084/m9.figshare.23849127}.
-\paragraph{Code availability.} Feature extraction, federated simulation, privacy experiments, the audit tool,
+
+\noindent\textbf{Code availability.} Feature extraction, federated simulation, privacy experiments, the audit tool,
 pre-registration files and the script that generates every number, table and figure in this paper are available at
 \url{https://github.com/alhawiti79/silence-fingerprint-pd} (MIT license).
-\paragraph{Use of AI-assisted tools.} During this study the author used Anthropic's Claude (a large language model) as
+
+\noindent\textbf{Author contributions.} Khaled M. Alhawiti is the sole author and was responsible for
+conceptualization, methodology, software, formal analysis, investigation, writing of the original draft, and review
+and editing.
+
+\noindent\textbf{Use of AI-assisted tools.} During this study the author used Anthropic's Claude (a large language model) as
 an assistant for writing and debugging analysis code, for literature search support, and for language editing of the
 manuscript. All experimental designs, pre-registered analysis plans, results and conclusions were reviewed, verified
 and approved by the author, who takes full responsibility for the content of this article. No AI tool is listed as an
 author, and all reported numbers are generated automatically from the released code and result files.
-
 \bibliography{refs}
 \end{document}

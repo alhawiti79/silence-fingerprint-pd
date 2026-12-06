@@ -127,7 +127,7 @@ def baselines_and_silence():
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
     ax.legend(frameon=False, ncol=3, loc="upper left", fontsize=8)
-    fig.tight_layout(); fig.savefig(FIG / "silence_probe.pdf"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(FIG / "silence_probe.pdf"); fig.savefig(FIG / "silence_probe.eps"); plt.close(fig)
 
 
 # ----------------------------------------------------------------------------- cross-dataset + FedLO
@@ -266,7 +266,7 @@ def privacy():
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
     ax.legend(frameon=False, fontsize=7, loc="upper left")
-    fig.tight_layout(); fig.savefig(FIG / "privacy_utility.pdf"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(FIG / "privacy_utility.pdf"); fig.savefig(FIG / "privacy_utility.eps"); plt.close(fig)
 
 
 # ----------------------------------------------------------------------------- mitigation + SC-FiLM + calibration
@@ -335,7 +335,7 @@ def mitigation():
             ax.spines[sp_].set_visible(False)
         ax.set_xlabel("AUC", fontsize=8)
     axs[0].set_yticks(range(len(order))); axs[0].set_yticklabels(labs, fontsize=8)
-    fig.tight_layout(); fig.savefig(FIG / "unseen_auc.pdf"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(FIG / "unseen_auc.pdf"); fig.savefig(FIG / "unseen_auc.eps"); plt.close(fig)
 
 
 def audit():

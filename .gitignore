@@ -40,3 +40,8 @@ manuscript/*.bst
 manuscript/arxiv/sn-jnl.cls
 manuscript/arxiv/*.bst
 manuscript/arxiv_submission.zip
+
+# journal submission package (contains Springer template files and the cover letter; kept local)
+manuscript/submission_AI/
+manuscript/submission_AI.zip
+manuscript/cover_letter.*

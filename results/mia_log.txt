@@ -1,0 +1,5 @@
+﻿MIA eps=1.0  threshold AUC 0.524±0.052  LiRA AUC 0.509±0.037 (71s)
+MIA eps=2.0  threshold AUC 0.529±0.052  LiRA AUC 0.510±0.037 (88s)
+MIA eps=4.0  threshold AUC 0.537±0.054  LiRA AUC 0.511±0.036 (107s)
+MIA eps=8.0  threshold AUC 0.548±0.052  LiRA AUC 0.514±0.036 (133s)
+MIA eps=inf  threshold AUC 0.729±0.043  LiRA AUC 0.785±0.041 (38s)
